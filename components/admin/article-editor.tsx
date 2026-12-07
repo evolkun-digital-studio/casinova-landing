@@ -640,9 +640,9 @@ export function ArticleEditor({
 
               {/* ---- cover ---- */}
               {d.cover ? (
-                <figure className="group relative overflow-hidden rounded-3xl border border-[#eceef1]">
+                <figure className="article-cover group relative border border-[#eceef1]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={d.cover} alt={d.coverMeta?.alt ?? ""} className="aspect-[16/8] w-full object-cover" />
+                  <img src={d.cover} alt={d.coverMeta?.alt ?? ""} className="block" />
                   {!readOnly && (
                     <div className="absolute right-3 top-3 flex gap-2 opacity-0 transition group-focus-within:opacity-100 group-hover:opacity-100">
                       <button type="button" onClick={() => setPicking("cover")} className="rounded-full bg-white/95 px-3 py-1.5 text-sm font-medium shadow hover:bg-white">
@@ -1192,7 +1192,7 @@ export function ArticleEditor({
             {d.excerpt && <p className="mt-5 text-lg text-[#a3b39f]">{d.excerpt}</p>}
             {d.cover && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={d.cover} alt={d.coverMeta?.alt ?? ""} className="mt-10 aspect-[16/8] w-full rounded-3xl object-cover" />
+              <div className="article-cover mt-10 border border-line"><img src={d.cover} alt={d.coverMeta?.alt ?? ""} /></div>
             )}
             {d.enrichment?.summary && <p className="mt-8 rounded-3xl border border-[#90f73e]/15 bg-[#101510] p-6 text-[#f2f7ef]/90">{d.enrichment.summary}</p>}
             {/* the editor's own output; the server sanitizes it again on save */}

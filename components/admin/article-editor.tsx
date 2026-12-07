@@ -238,9 +238,9 @@ function Checks({ items }: { items: SeoCheck[] }) {
 
 const scoreTone = (n: number) => (n >= 75 ? "text-emerald-600" : n >= 50 ? "text-amber-600" : "text-[#d92d20]");
 const btnPrimary =
-  "inline-flex h-10 items-center gap-2 rounded-full bg-[#0b6bde] px-4 text-[15px] font-semibold text-white transition hover:bg-[#0a5cc0] disabled:opacity-50";
+  "admin-btn-primary inline-flex h-10 items-center gap-2 px-4 text-[15px] font-semibold disabled:opacity-50";
 const btnGhost =
-  "inline-flex h-10 items-center gap-2 rounded-full bg-[#f1f2f4] px-4 text-[15px] font-medium text-[#15181d] transition hover:bg-[#e6e8eb] disabled:opacity-50";
+  "admin-btn-ghost inline-flex h-10 items-center gap-2 px-4 text-[15px] font-medium disabled:opacity-50";
 const iconBtn = "grid h-10 w-10 place-items-center rounded-xl text-[#3c4149] hover:bg-[#eceef1] disabled:opacity-35";
 
 const OK_MESSAGES: Record<Intent, string> = {
@@ -651,7 +651,7 @@ export function ArticleEditor({
                       <button type="button" onClick={() => setCoverLink(d.cover)} className="rounded-full bg-white/95 px-3 py-1.5 text-sm font-medium shadow hover:bg-white">
                         Use a link
                       </button>
-                      <button type="button" onClick={() => set("cover", "")} className="rounded-full bg-white/95 px-3 py-1.5 text-sm font-medium text-[#d92d20] shadow hover:bg-white">
+                      <button type="button" onClick={() => set("cover", "")} className="admin-action admin-btn-danger px-3 py-1.5 text-sm font-medium">
                         Remove
                       </button>
                     </div>
@@ -847,7 +847,7 @@ export function ArticleEditor({
                             {status === "scheduled" ? "Reschedule" : "Schedule"}
                           </button>
                           {status === "scheduled" && (
-                            <button disabled={pending} onClick={() => save("unpublish")} className="text-sm text-[#b26b00] hover:underline">
+                            <button disabled={pending} onClick={() => save("unpublish")} className="admin-action admin-btn-warning">
                               Cancel schedule
                             </button>
                           )}

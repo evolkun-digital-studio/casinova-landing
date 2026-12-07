@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(LANDING),
   title: "Casinova — Live Casino & Sports Betting",
   description:
-    "Play live roulette, teen patti, blackjack and bet on cricket and football at Casinova. Join our Telegram for the latest updates.",
+    "Play live roulette, teen patti, blackjack and bet on cricket and football at Casinova. Join the Secure971 Telegram channel for the latest updates.",
   keywords: [
     "Casinova",
     "online casino",

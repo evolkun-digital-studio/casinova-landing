@@ -108,7 +108,7 @@ export function PillButton({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`inline-flex h-[52px] min-w-[200px] items-center justify-center rounded-full bg-lime px-8 text-sm font-medium uppercase tracking-[0.08em] text-ink shadow-[0_14px_40px_-14px_rgba(144,247,62,0.8)] transition hover:-translate-y-0.5 hover:bg-[#a6ff5c] ${className}`}
+      className={`inline-flex h-[52px] min-w-[200px] items-center justify-center rounded-full cta-primary px-8 text-sm font-medium uppercase tracking-[0.08em] ${className}`}
     >
       {children}
     </a>

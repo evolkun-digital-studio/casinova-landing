@@ -48,6 +48,10 @@ body {
   overflow-x: hidden;
 }
 
+p {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {
@@ -172,6 +176,9 @@ html.lenis body {
   animation: sheen 3.6s ease-in-out infinite;
   z-index: -1;
 }
+
+/* The primary call to action keeps the site's original lime colour. */
+.cta-primary { background-color: var(--color-lime); color: var(--color-ink); }
 
 /* premium card: hairline gradient border + soft inner glow */
 .card-premium {
@@ -346,3 +353,38 @@ html.lenis body {
 /* Featured images retain their full frame in the editor and on articles. */
 .article-cover { overflow: hidden; border-radius: 1.5rem; background: #f6f6f6; }
 .article-cover img { display: block; width: 100%; height: auto; max-height: 600px; object-fit: contain; }
+
+/* Shared glass and depth treatment; existing backgrounds and text colours remain intact. */
+:is(button:not(.admin-theme *):not([data-image-card]):not(:has(img)), input[type="submit"]:not(.admin-theme *), input[type="button"]:not(.admin-theme *), a.cta-primary:not(.admin-theme *), a.button-gloss:not(.admin-theme *), a.admin-btn:not(.admin-theme *), a.admin-btn-ghost:not(.admin-theme *)) {
+  border: 1px solid currentColor;
+  border-radius: 9999px !important;
+  box-shadow: inset 0 2px 2px rgb(255 255 255 / 0.35), inset 0 12px 12px -10px rgb(255 255 255 / 0.32), inset 0 -3px 5px rgb(0 0 0 / 0.16), 0 4px 10px rgb(0 0 0 / 0.2) !important;
+  transition: transform 300ms ease, filter 300ms ease, box-shadow 300ms ease !important;
+}
+.cta-primary { border-color: #66cd29 !important; background-image: linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 48%, rgb(0 0 0 / 0.1)) !important; }
+:is(button:not(.admin-theme *):not([data-image-card]):not(:has(img)), input[type="submit"]:not(.admin-theme *), input[type="button"]:not(.admin-theme *), a.cta-primary:not(.admin-theme *), a.button-gloss:not(.admin-theme *), a.admin-btn:not(.admin-theme *), a.admin-btn-ghost:not(.admin-theme *)):hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+:is(button:not(.admin-theme *):not([data-image-card]):not(:has(img)), input[type="submit"]:not(.admin-theme *), input[type="button"]:not(.admin-theme *), a.cta-primary:not(.admin-theme *), a.button-gloss:not(.admin-theme *), a.admin-btn:not(.admin-theme *), a.admin-btn-ghost:not(.admin-theme *)):active:not(:disabled) { transform: translateY(1px); filter: brightness(0.97); box-shadow: inset 0 3px 6px rgb(0 0 0 / 0.22), 0 2px 5px rgb(0 0 0 / 0.2) !important; }
+:is(button:not(.admin-theme *):not([data-image-card]):not(:has(img)), input[type="submit"]:not(.admin-theme *), input[type="button"]:not(.admin-theme *)):disabled { opacity: 0.55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { :is(button:not(.admin-theme *):not([data-image-card]):not(:has(img)), input[type="submit"]:not(.admin-theme *), input[type="button"]:not(.admin-theme *), a.cta-primary:not(.admin-theme *), a.button-gloss:not(.admin-theme *), a.admin-btn:not(.admin-theme *), a.admin-btn-ghost:not(.admin-theme *)) { transition: none !important; } }
+
+/* Flat admin controls, independent of the public-site buttons. */
+.admin-theme :is(button:not(:has(img)), input[type="submit"], input[type="button"], a.admin-btn, a.admin-btn-ghost, a.admin-action) {
+  border: 1px solid #d5d9df;
+  border-radius: 7px !important;
+  background: #f5f6f8;
+  color: #303640;
+  box-shadow: none !important;
+  filter: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+.admin-theme :is(button:not(:has(img)), input[type="submit"], input[type="button"], a.admin-btn, a.admin-btn-ghost, a.admin-action):hover:not(:disabled) { background: #e9ecf0; transform: none; }
+.admin-theme :is(button, input[type="submit"], input[type="button"], a.admin-btn, a.admin-btn-ghost, a.admin-action):focus-visible { outline: 2px solid #0b6bde; outline-offset: 2px; }
+.admin-theme :is(button, input[type="submit"], input[type="button"]):disabled { opacity: 0.55; cursor: not-allowed; }
+.admin-theme :is(.admin-btn, .admin-btn-primary) { border-color: #0b6bde !important; background: #0b6bde !important; color: #fff !important; }
+.admin-theme :is(.admin-btn, .admin-btn-primary):hover:not(:disabled) { background: #0959b8 !important; border-color: #0959b8 !important; }
+.admin-theme .admin-btn-warning { background: #fff6e5 !important; border-color: #f1d49b !important; color: #855300 !important; }
+.admin-theme .admin-btn-warning:hover:not(:disabled) { background: #ffebc2 !important; }
+.admin-theme .admin-btn-danger { background: #fff1f0 !important; border-color: #f0c7c3 !important; color: #a1261c !important; }
+.admin-theme .admin-btn-danger:hover:not(:disabled) { background: #ffe2df !important; }
+.admin-theme .admin-btn-archive { background: #f1f2f4 !important; border-color: #d5d9df !important; color: #4e5661 !important; }
+.admin-theme .admin-action { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 500; text-decoration: none; }

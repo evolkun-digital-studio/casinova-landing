@@ -51,10 +51,10 @@ export function PlaySection() {
     <section id="play" className="relative scroll-mt-20 py-16 sm:py-24 lg:py-20" aria-labelledby="play-title">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-[32px] border border-[#a69b8b]/30 bg-gradient-to-b from-[#32302d] to-[#1c1b1a] p-7 sm:p-12 lg:px-12 lg:py-8">
+          <div className="relative isolate overflow-hidden rounded-[32px] border border-[#a69b8b]/30 bg-gradient-to-b from-[#32302d] to-[#1c1b1a] p-5 sm:p-8 lg:px-10 lg:py-6">
             <div aria-hidden className="absolute -left-32 -top-32 -z-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(197,138,50,0.16),transparent_65%)]" />
 
-            <div className="mb-10 flex flex-wrap lg:mb-6 items-center justify-between gap-4">
+            <div className="mb-6 flex flex-wrap lg:mb-4 items-center justify-between gap-4">
               <h2 id="play-title" className="sr-only">
                 Play free
               </h2>
@@ -112,10 +112,10 @@ export function PlaySection() {
                 href={links.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#f1c66b] hover:underline"
+                className="button-gloss mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#f1c66b] hover:underline"
               >
                 <TelegramIcon className="h-4 w-4" />
-                Nice run! Join the community on Telegram →
+                Nice run! Join Secure971 on Telegram →
               </a>
             )}
           </div>

@@ -2,13 +2,15 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { GridFSBucket } from "mongodb";
 import { getDb } from "@/lib/server/mongo";
+import { deleteR2, getR2, putR2 } from "@/lib/server/r2";
 
-// Uploaded files live in MongoDB GridFS (bucket "media"); metadata in media_assets.
+// New uploads live in R2; older uploads remain in MongoDB GridFS. Metadata lives in media_assets.
 // Served at /uploads/<filename> by app/uploads/[file]/route.ts.
 
 export type MediaAsset = {
   id: string;
   filename: string; // e.g. mf3k2a-1a2b3c4d.jpg
+  storage?: "r2";
   url: string; // /uploads/<filename>
   originalName: string;
   mime: string;
@@ -69,13 +71,11 @@ export async function saveUpload(file: File): Promise<MediaAsset | { error: stri
   if (!type || !type.magic(buf)) return { error: `${file.name}: only JPEG, PNG, WebP or GIF images.` };
   const id = `${Date.now().toString(36)}-${randomBytes(4).toString("hex")}`;
   const filename = `${id}.${type.ext}`;
-  const b = await bucket();
-  await new Promise<void>((resolve, reject) => {
-    b.openUploadStream(filename, { metadata: { mime: file.type } }).on("error", reject).on("finish", () => resolve()).end(buf);
-  });
+  await putR2(filename, buf, file.type);
   const asset: MediaAsset = {
     id,
     filename,
+    storage: "r2",
     url: `/uploads/${filename}`,
     originalName: file.name.slice(0, 200),
     mime: file.type,
@@ -84,7 +84,12 @@ export async function saveUpload(file: File): Promise<MediaAsset | { error: stri
     alt: "",
     createdAt: new Date().toISOString(),
   };
-  await (await assets()).insertOne({ ...asset });
+  try {
+    await (await assets()).insertOne({ ...asset });
+  } catch (error) {
+    await deleteR2(filename).catch((cleanupError) => console.error("Could not clean up R2 upload", cleanupError));
+    throw error;
+  }
   return asset;
 }
 
@@ -99,14 +104,21 @@ export async function updateMedia(id: string, meta: Pick<MediaAsset, "alt" | "ti
 }
 
 export async function deleteMedia(id: string) {
-  const a = await (await assets()).findOneAndDelete({ id });
+  const collection = await assets();
+  const a = await collection.findOne({ id });
   if (!a) return;
-  const b = await bucket();
-  for await (const f of b.find({ filename: a.filename })) await b.delete(f._id);
+  if (a.storage === "r2") await deleteR2(a.filename);
+  else {
+    const b = await bucket();
+    for await (const f of b.find({ filename: a.filename })) await b.delete(f._id);
+  }
+  await collection.deleteOne({ id });
 }
 
 /** File bytes for the /uploads route, or null. */
 export async function readUpload(filename: string): Promise<{ data: Buffer; mime: string } | null> {
+  const asset = await (await assets()).findOne({ filename });
+  if (asset?.storage === "r2") return getR2(filename);
   const b = await bucket();
   const f = await b.find({ filename }).limit(1).next();
   if (!f) return null;

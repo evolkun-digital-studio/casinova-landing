@@ -188,6 +188,7 @@ export function HeroCarousel() {
               aria-hidden={!isActive}
             >
               <button
+                data-image-card
                 type="button"
                 tabIndex={isActive ? -1 : 0}
                 onClick={() => { if (!isActive) { target.current = Math.round(position.current) + offsetOf(i, Math.round(position.current)); start(); } }}
@@ -251,7 +252,7 @@ export function HeroCarousel() {
           href={current.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 min-w-[200px] items-center justify-center gap-2 rounded-full border border-pink/40 bg-pink/10 px-5 font-display text-xs font-medium uppercase tracking-wide text-pink-soft transition hover:bg-pink/20"
+          className="button-gloss inline-flex h-11 min-w-[200px] items-center justify-center gap-2 rounded-full border border-pink/40 bg-pink/10 px-5 font-display text-xs font-medium uppercase tracking-wide text-pink-soft transition hover:bg-pink/20"
           aria-live="polite"
         >
           <Play className="h-3.5 w-3.5 fill-current" />

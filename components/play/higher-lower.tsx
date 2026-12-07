@@ -20,7 +20,7 @@ function PlayingCard({ card }: { card: Card }) {
       initial={{ rotateY: 90, opacity: 0 }}
       animate={{ rotateY: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative flex h-[200px] w-[140px] items-center justify-center rounded-2xl bg-[#fffdf8] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-[#d9cdbd] ${
+      className={`relative flex h-[164px] w-[115px] items-center justify-center rounded-2xl bg-[#fffdf8] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-[#d9cdbd] ${
         red ? "text-[#b42318]" : "text-[#171411]"
       }`}
       aria-label={`${RANKS[card.r - 1]} of ${["spades", "hearts", "diamonds", "clubs"][card.s]}`}
@@ -129,17 +129,17 @@ export function HigherLower({
   ];
 
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-2">
+    <div className="grid items-center gap-7 lg:grid-cols-2">
               <div>
                 <SectionTitle eyebrow="Quick play · just for fun" eyebrowClassName="!text-[#5bc7f2]">
                   <span>
                     Higher <span className="text-pink-grad">or lower?</span>
                   </span>
                 </SectionTitle>
-                <p className="mt-5 max-w-sm text-muted">Guess the next card. Build a streak to multiply your points.</p>
-                <dl className="mt-8 grid max-w-md grid-cols-3 gap-3">
+                <p className="mt-3 max-w-sm text-muted">Guess the next card. Build a streak to multiply your points.</p>
+                <dl className="mt-5 grid max-w-md grid-cols-3 gap-2">
                   {stats.map((s) => (
-                    <div key={s.label} className="rounded-2xl border border-line bg-white/[0.03] px-4 py-3">
+                    <div key={s.label} className="rounded-2xl border border-line bg-white/[0.03] px-3 py-2">
                       <dt className="text-xs text-subtle">{s.label}</dt>
                       <dd className={`mt-1 font-display text-3xl font-semibold tabular-nums ${s.color}`}>
                         <motion.span
@@ -157,7 +157,7 @@ export function HigherLower({
                 </dl>
               </div>
 
-              <div className="flex flex-col items-center gap-6">
+              <div className="flex flex-col items-center gap-3">
                 <motion.div
                   animate={
                     flash === "lose"
@@ -167,7 +167,7 @@ export function HigherLower({
                         : { x: 0, scale: 1 }
                   }
                   transition={{ duration: 0.45 }}
-                  className={`flex items-center gap-6 rounded-3xl p-3 transition-shadow duration-300 [perspective:900px] ${
+                  className={`flex items-center gap-4 rounded-3xl p-2 transition-shadow duration-300 [perspective:900px] ${
                     flash === "win"
                       ? "shadow-[0_0_0_2px_rgba(90,218,46,0.7),0_0_60px_rgba(90,218,46,0.35)]"
                       : flash === "lose"
@@ -176,11 +176,11 @@ export function HigherLower({
                   }`}
                 >
                   <AnimatePresence mode="popLayout">
-                    {card ? <PlayingCard key={card.id} card={card} /> : <div className="h-[200px] w-[140px] rounded-2xl bg-white/5" />}
+                    {card ? <PlayingCard key={card.id} card={card} /> : <div className="h-[164px] w-[115px] rounded-2xl bg-white/5" />}
                   </AnimatePresence>
                   <div
                     aria-hidden
-                    className="flex h-[200px] w-[140px] items-center justify-center rounded-2xl border border-[#b42318]/60 bg-[repeating-linear-gradient(45deg,#b42318_0_10px,#8f1d15_10px_20px)] shadow-[inset_0_0_0_8px_#fffdf8,inset_0_0_0_9px_#b42318]"
+                    className="flex h-[164px] w-[115px] items-center justify-center rounded-2xl border border-[#b42318]/60 bg-[repeating-linear-gradient(45deg,#b42318_0_10px,#8f1d15_10px_20px)] shadow-[inset_0_0_0_8px_#fffdf8,inset_0_0_0_9px_#b42318]"
                   >
                     <svg viewBox="0 0 24 24" className="h-12 w-12 fill-gold">
                       <path d="M12 2C9 6 4 9 4 13a4 4 0 0 0 6.5 3.1L9 21h6l-1.5-4.9A4 4 0 0 0 20 13c0-4-5-7-8-11z" />

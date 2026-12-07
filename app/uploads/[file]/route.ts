@@ -4,7 +4,7 @@ import { readUpload } from "@/lib/server/media-store";
 
 const TYPES: Record<string, string> = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
 
-// Serves admin uploads from MongoDB GridFS, falling back to legacy files in data/uploads.
+// Serves R2 and older GridFS uploads, falling back to legacy files in data/uploads.
 export async function GET(_: Request, ctx: { params: Promise<{ file: string }> }) {
   const { file } = await ctx.params;
   const match = /^[a-z0-9-]+\.(jpg|png|webp|gif)$/.exec(file);

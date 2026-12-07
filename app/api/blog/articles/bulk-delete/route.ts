@@ -35,7 +35,7 @@ export async function POST(request: Request) {
       const removedText = JSON.stringify([deleted, removedRevisions]);
       const retainedText = JSON.stringify([remaining, remainingRevisions]);
       const assets = await db.collection<MediaAsset>("media_assets").find({}, { session }).toArray();
-      const unused = assets.filter((asset) => asset.url && removedText.includes(asset.url) && !retainedText.includes(asset.url));
+      const unused = assets.filter((asset) => asset.storage !== "r2" && asset.url && removedText.includes(asset.url) && !retainedText.includes(asset.url));
       await blogs.deleteMany({ id: { $in: foundIds } }, { session });
       await revisions.deleteMany({ postId: { $in: foundIds } }, { session });
       const slugs = deleted.map((post) => post.slug);

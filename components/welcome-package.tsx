@@ -56,7 +56,7 @@ export function WelcomePackage() {
         </div>
 
         <Reveal className="mt-12 flex justify-center">
-          <PillButton href={links.site("welcome-package")} className="btn-sheen">
+          <PillButton href={links.site("welcome-package")}>
             Get bonus
           </PillButton>
         </Reveal>

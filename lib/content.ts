@@ -54,7 +54,7 @@ export const categories = [
 export const faqs = [
   {
     q: "How can I join the community?",
-    a: "Join the Casinova Telegram channel for community updates.",
+    a: "Join the Secure971 Telegram channel for community updates.",
   },
   {
     q: "What games can I play on Casinova?",
@@ -70,7 +70,7 @@ export const faqs = [
   },
   {
     q: "How can I contact support?",
-    a: "Message us on Telegram.",
+    a: "Message the Secure971 channel on Telegram.",
   },
 ];
 
@@ -84,7 +84,7 @@ export const welcomeBonus = {
 export const bonusSteps = [
   { n: 1, label: "Sign up" },
   { n: 2, label: "Explore the games" },
-  { n: 3, label: "Enjoy the game & good luck!" },
+  { n: 3, label: "Enjoy the game" },
 ];
 
 export const welcomePackage = [

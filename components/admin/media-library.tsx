@@ -129,7 +129,7 @@ export function MediaLibrary({ initial, usage, canDelete }: { initial: MediaAsse
               <button type="button" disabled={pending} onClick={saveSel} className="admin-btn">
                 Save details
               </button>
-              {canDelete && <button type="button" disabled={pending} onClick={() => del(sel)} className="ml-auto flex items-center gap-1 text-orange hover:underline">
+              {canDelete && <button type="button" disabled={pending} onClick={() => del(sel)} className="admin-action admin-btn-danger ml-auto flex items-center gap-1">
                 <Trash2 className="h-4 w-4" /> Delete
               </button>}
             </div>

@@ -38,7 +38,7 @@ export function ArticleTable({ posts, canPublish, canDelete }: { posts: Post[]; 
     finally { setBusy(false); }
   };
   return <>
-    {selected.size > 0 && <div className="sticky top-2 z-30 mt-6 flex flex-wrap items-center gap-4 rounded-xl border border-line bg-panel px-4 py-3 text-sm text-text"><span>{selected.size} selected</span><button ref={actionRef} type="button" className="rounded-lg bg-red-700 px-3 py-1.5 text-white hover:bg-red-600" onClick={() => openDelete([...selected])}>Delete</button><button type="button" onClick={() => setSelected(new Set())}>Clear selection</button></div>}
+    {selected.size > 0 && <div className="sticky top-2 z-30 mt-6 flex flex-wrap items-center gap-4 rounded-xl border border-line bg-panel px-4 py-3 text-sm text-text"><span>{selected.size} selected</span><button ref={actionRef} type="button" className="admin-action admin-btn-danger" onClick={() => openDelete([...selected])}>Delete</button><button type="button" onClick={() => setSelected(new Set())}>Clear selection</button></div>}
     {message && <p role="status" className="mt-4 rounded-xl border border-line bg-panel p-3 text-sm text-text">{message}</p>}
       <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
         <table className="w-full text-left text-sm">
@@ -77,34 +77,34 @@ export function ArticleTable({ posts, canPublish, canDelete }: { posts: Post[]; 
                     <StatusBadge status={p.status} />
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex justify-end gap-3 whitespace-nowrap text-xs">
-                      <Link href={`/admin/articles/${id}`} className="text-muted hover:text-text">
+                    <div className="flex justify-end gap-2 whitespace-nowrap text-xs">
+                      <Link href={`/admin/articles/${id}`} className="admin-action">
                         Edit
                       </Link>
-                      <Link href={`/admin/articles/${id}/history`} className="text-muted hover:text-text">
+                      <Link href={`/admin/articles/${id}/history`} className="admin-action">
                         History
                       </Link>
                       {s === "published" && (
-                        <a href={`/blog/${p.slug}`} target="_blank" rel="noreferrer" className="text-muted hover:text-text">
+                        <a href={`/blog/${p.slug}`} target="_blank" rel="noreferrer" className="admin-action">
                           View ↗
                         </a>
                       )}
                       {canPublish && s !== "published" && s !== "scheduled" && (
                         <form action={setArticleStatus.bind(null, id, "published")}>
-                          <button className="text-lime hover:underline">Publish</button>
+                          <button className="admin-action admin-btn-primary">Publish</button>
                         </form>
                       )}
                       {canPublish && s === "published" && (
                         <form action={setArticleStatus.bind(null, id, "draft")}>
-                          <button className="text-gold hover:underline">Unpublish</button>
+                          <button className="admin-action admin-btn-warning">Unpublish</button>
                         </form>
                       )}
                       {canPublish && s !== "archived" && (
                         <form action={setArticleStatus.bind(null, id, "archived")}>
-                          <button className="text-subtle hover:text-text">Archive</button>
+                          <button className="admin-action admin-btn-archive">Archive</button>
                         </form>
                       )}
-                      {canDelete && <button type="button" className="text-red-400 hover:underline" onClick={() => openDelete([id])}>Delete</button>}
+                      {canDelete && <button type="button" className="admin-action admin-btn-danger" onClick={() => openDelete([id])}>Delete</button>}
                     </div>
                   </td>
                 </tr>
@@ -124,7 +124,7 @@ export function ArticleTable({ posts, canPublish, canDelete }: { posts: Post[]; 
       <p className="text-sm text-[#50565f]">This permanently removes the selected articles, their history and their URLs. This can&apos;t be undone.</p>
       {live > 0 && <p className="mt-3 text-sm font-medium text-red-700">{live} of these are live. Their /blog/ links will stop working.</p>}
       <ul className="my-4 max-h-48 space-y-1 overflow-y-auto rounded-lg bg-[#f5f6f8] p-3 text-sm text-[#15181d]">{chosen.map((post) => <li key={postId(post)}>{post.title}</li>)}</ul>
-      <div className="flex justify-end gap-3"><button type="button" autoFocus disabled={busy} onClick={close} className="rounded-lg px-4 py-2 text-sm text-[#50565f]">Cancel</button><button type="button" disabled={busy} onClick={deleteSelected} className="rounded-lg bg-red-700 px-4 py-2 text-sm text-white disabled:opacity-60">{busy ? "Deleting..." : `Delete ${chosen.length} ${chosen.length === 1 ? "article" : "articles"}`}</button></div>
+      <div className="flex justify-end gap-3"><button type="button" autoFocus disabled={busy} onClick={close} className="rounded-lg px-4 py-2 text-sm text-[#50565f]">Cancel</button><button type="button" disabled={busy} onClick={deleteSelected} className="admin-action admin-btn-danger px-4 py-2 text-sm disabled:opacity-60">{busy ? "Deleting..." : `Delete ${chosen.length} ${chosen.length === 1 ? "article" : "articles"}`}</button></div>
     </Dialog>}
   </>;
 }

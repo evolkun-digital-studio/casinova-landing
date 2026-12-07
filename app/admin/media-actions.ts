@@ -10,9 +10,14 @@ export async function uploadMedia(fd: FormData): Promise<{ assets: MediaAsset[];
   const assets: MediaAsset[] = [];
   const errors: string[] = [];
   for (const f of files) {
-    const r = await saveUpload(f);
-    if ("error" in r) errors.push(r.error);
-    else assets.push(r);
+    try {
+      const r = await saveUpload(f);
+      if ("error" in r) errors.push(r.error);
+      else assets.push(r);
+    } catch (error) {
+      console.error("Media upload failed", error);
+      errors.push(`${f.name}: upload failed. Check the R2 configuration and try again.`);
+    }
   }
   if (!files.length) errors.push("No file selected.");
   for (const a of assets) await logActivity(user, { action: "media.upload", targetType: "media", targetId: a.id, targetTitle: a.originalName });

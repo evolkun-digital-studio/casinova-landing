@@ -9,12 +9,6 @@ const perks = [
   { icon: Bell, label: "Game highlights", color: "text-lime" },
 ];
 
-const posts = [
-  { title: "Welcome to the Casinova community", meta: "Pinned", accent: "bg-pink" },
-  { title: "New live table added: Dragon Tiger", meta: "Today", accent: "bg-lime" },
-  { title: "Explore games on Casinova", meta: "Today", accent: "bg-cyan" },
-];
-
 export function TelegramBonus() {
   return (
     <section id="bonus" className="relative scroll-mt-20 py-16 sm:py-24" aria-labelledby="bonus-title">
@@ -28,13 +22,13 @@ export function TelegramBonus() {
               <div>
                 <p className="inline-flex items-center gap-2 rounded-full border border-[#2aabee]/30 bg-[#2aabee]/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#7fd0f7]">
                   <TelegramIcon className="h-3.5 w-3.5" />
-                  Official Telegram channel
+                  Official Secure971 Telegram channel
                 </p>
                 <h2
                   id="bonus-title"
                   className="mt-6 font-display text-[clamp(34px,5vw,52px)] font-medium leading-[1.05] tracking-[-0.03em]"
                 >
-                  <span className="text-white">Join Telegram.</span>
+                  <span className="text-white">Join Secure971.</span>
                   <br />
                   <span className="bg-gradient-to-r from-[#7fd0f7] to-[#2aabee] bg-clip-text text-transparent">Stay in the loop.</span>
                 </h2>
@@ -54,12 +48,12 @@ export function TelegramBonus() {
                     href={links.telegram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-sheen inline-flex h-14 items-center gap-3 rounded-full bg-[#229ed9] px-8 text-sm font-medium uppercase tracking-[0.08em] text-white shadow-[0_14px_40px_-8px_rgba(34,158,217,0.8)] transition hover:-translate-y-0.5 hover:bg-[#39b8ef]"
+                    className="button-gloss inline-flex h-14 items-center gap-3 rounded-full bg-[#229ed9] px-8 text-sm font-medium uppercase tracking-[0.08em] text-white shadow-[0_14px_40px_-8px_rgba(34,158,217,0.8)] transition hover:-translate-y-0.5 hover:bg-[#39b8ef]"
                   >
                     <TelegramIcon className="h-5 w-5" />
                     Join now
                   </a>
-                  <span className="text-xs text-subtle">Play responsibly · 18+ only</span>
+                  <span className="text-xs text-subtle">Play responsibly · 21+ only</span>
                 </div>
               </div>
 
@@ -75,29 +69,19 @@ export function TelegramBonus() {
                   <div className="overflow-hidden rounded-[30px] bg-gradient-to-b from-[#174d6e] to-[#071824] text-white">
                     <div className="flex items-center gap-3 border-b border-white/10 px-4 py-4">
                       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink ring-1 ring-gold/40">
-                        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-gold" aria-hidden="true">
-                          <path d="M12 2C9 6 4 9 4 13a4 4 0 0 0 6.5 3.1L9 21h6l-1.5-4.9A4 4 0 0 0 20 13c0-4-5-7-8-11z" />
-                        </svg>
+                        <TelegramIcon className="h-5 w-5 text-[#2aabee]" />
                       </span>
                       <div>
-                        <p className="font-display text-sm font-medium text-white">Casinova Official</p>
+                        <p className="font-display text-sm font-medium text-white">Secure971</p>
                         <p className="text-[11px] text-[#8fddff]">channel</p>
                       </div>
                     </div>
-                    <ul className="space-y-3 p-4">
-                      {posts.map((p) => (
-                        <li key={p.title} className="rounded-2xl border border-white/10 bg-white/[0.09] p-3">
-                          <div className="flex items-center gap-2">
-                            <span className="h-2 w-2 rounded-full bg-[#5bc7f2]" />
-                            <span className="text-[10px] font-medium uppercase tracking-wider text-[#b8e8ff]">{p.meta}</span>
-                          </div>
-                          <p className="mt-1.5 text-sm font-semibold leading-snug text-white">{p.title}</p>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="m-4 mt-1 rounded-2xl bg-[#229ed9] py-3 text-center font-display text-sm font-medium uppercase text-white">
-                      Join channel
+                    <div className="p-4">
+                      <p className="rounded-2xl border border-white/10 bg-white/[0.09] p-3 text-sm font-semibold leading-snug text-white">Welcome to the official Secure971 channel.</p>
                     </div>
+                    <a href={links.telegram} target="_blank" rel="noopener noreferrer" className="button-gloss m-4 mt-1 block rounded-2xl bg-[#229ed9] py-3 text-center font-display text-sm font-medium uppercase text-white">
+                      Join channel
+                    </a>
                   </div>
                 </div>
               </div>

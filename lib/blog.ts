@@ -211,7 +211,7 @@ export const seedPosts: Post[] = [
       { type: "p", text: "A welcome package can stretch your first deposits further — as long as you understand the terms that come with it." },
       { type: "h2", text: "Three terms to check" },
       { type: "ul", items: ["Wagering requirement — how many times the bonus must be played through", "Game contribution — slots often count 100%, table games less", "Expiry — how long you have to use the bonus"] },
-      { type: "p", text: "Join the Casinova Telegram channel to hear about new offers first, and always read the bonus terms on the site." },
+      { type: "p", text: "Join the Secure971 Telegram channel to hear about new offers first, and always read the bonus terms on the site." },
     ],
   },
   {

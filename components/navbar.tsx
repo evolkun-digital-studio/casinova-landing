@@ -64,8 +64,8 @@ export function Navbar() {
             href={links.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Join Casinova on Telegram"
-            className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#229ed9] text-white shadow-[0_8px_20px_-8px_rgba(34,158,217,0.8)] transition hover:-translate-y-0.5 hover:bg-[#39b8ef] sm:flex"
+            aria-label="Join Secure971 on Telegram"
+            className="button-gloss hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#229ed9] text-white shadow-[0_8px_20px_-8px_rgba(34,158,217,0.8)] transition hover:-translate-y-0.5 hover:bg-[#39b8ef] sm:flex"
           >
             <TelegramIcon className="h-5 w-5" />
           </a>
@@ -73,7 +73,7 @@ export function Navbar() {
             href={links.site("nav")}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-sheen inline-flex h-10 items-center whitespace-nowrap rounded-full bg-lime px-4 text-xs font-medium uppercase tracking-[0.08em] text-ink shadow-[0_8px_30px_-8px_rgba(144,247,62,0.7)] transition hover:-translate-y-0.5 hover:bg-[#a6ff5c] sm:h-11 sm:px-5 sm:text-sm"
+            className="cta-primary inline-flex h-10 items-center whitespace-nowrap rounded-full px-4 font-sans text-xs font-medium uppercase tracking-[0.08em] sm:h-11 sm:px-5 sm:text-sm"
           >
             Explore games
           </a>

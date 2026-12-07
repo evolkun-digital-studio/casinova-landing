@@ -110,7 +110,7 @@ export function MenuItem({
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
       className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-[15px] transition hover:bg-[#f1f2f4] disabled:opacity-40 ${
-        danger ? "text-[#d92d20]" : active ? "text-[#0b6bde]" : "text-[#15181d]"
+        danger ? "admin-btn-danger" : active ? "text-[#0b6bde]" : "text-[#15181d]"
       }`}
     >
       {icon && <span className="flex w-5 justify-center text-[#50565f]">{icon}</span>}

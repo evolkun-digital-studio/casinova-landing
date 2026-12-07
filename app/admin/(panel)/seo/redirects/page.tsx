@@ -41,7 +41,7 @@ export default async function RedirectsPage() {
                 </td>
                 <td className="px-4 py-3 text-right">
                   <form action={deleteRedirect.bind(null, r.from)}>
-                    <button className="text-xs text-orange hover:underline">Remove</button>
+                    <button className="admin-action admin-btn-danger">Remove</button>
                   </form>
                 </td>
               </tr>

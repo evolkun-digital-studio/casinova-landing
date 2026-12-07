@@ -6,7 +6,7 @@ import { Reveal, SectionTitle } from "./ui";
 const socials = [
   {
     name: "Telegram",
-    caption: "Join the community",
+    caption: "Join Secure971",
     href: links.telegram,
     Icon: TelegramIcon,
     tone: "from-[#1b6fd1] to-[#33d6e8]",

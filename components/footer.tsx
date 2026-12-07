@@ -35,8 +35,8 @@ export async function Footer() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Casinova on ${label}`}
-                className={`flex h-11 w-11 items-center justify-center rounded-full border border-white/10 transition hover:-translate-y-0.5 hover:border-lime/40 ${tone}`}
+                aria-label={label === "Telegram" ? "Secure971 on Telegram" : `Casinova on ${label}`}
+                className={`button-gloss flex h-11 w-11 items-center justify-center rounded-full border border-white/10 transition hover:-translate-y-0.5 hover:border-lime/40 ${tone}`}
               >
                 <Icon className="h-5 w-5" />
               </a>

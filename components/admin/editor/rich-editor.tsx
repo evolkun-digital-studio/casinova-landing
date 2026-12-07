@@ -681,7 +681,7 @@ function TableTools({ editor }: { editor: Editor }) {
       <button type="button" className={b} onMouseDown={(e) => e.preventDefault()} onClick={() => c().deleteColumn().run()}>− Col</button>
       <button type="button" className={b} onMouseDown={(e) => e.preventDefault()} onClick={() => c().toggleHeaderRow().run()}>Header row</button>
       <button type="button" className={b} disabled={!editor.can().mergeOrSplit()} onMouseDown={(e) => e.preventDefault()} onClick={() => c().mergeOrSplit().run()}>Merge / split</button>
-      <button type="button" className={`${b} ml-auto text-[#d92d20]`} onMouseDown={(e) => e.preventDefault()} onClick={() => c().deleteTable().run()}>
+      <button type="button" className={`${b} admin-btn-danger ml-auto`} onMouseDown={(e) => e.preventDefault()} onClick={() => c().deleteTable().run()}>
         <span className="flex items-center gap-1"><Trash2 className="h-3.5 w-3.5" /> Delete table</span>
       </button>
     </div>
@@ -734,7 +734,7 @@ function LinkDialog({ editor, onClose }: { editor: Editor; onClose: () => void }
           {attrs.href && (
             <button
               type="button"
-              className="admin-btn-ghost text-[#d92d20]"
+              className="admin-btn-ghost admin-btn-danger"
               onClick={() => {
                 editor.chain().focus().extendMarkRange("link").unsetLink().run();
                 onClose();

@@ -187,13 +187,13 @@ export function RocketCrash({
   }[phase];
 
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-2">
+    <div className="grid items-center gap-7 lg:grid-cols-2">
       <div>
         <SectionTitle eyebrow="Quick play · just for fun" eyebrowClassName="!text-[#5bc7f2]">Rocket crash</SectionTitle>
-        <p className="mt-5 max-w-sm text-muted">Cash out before the rocket crashes.</p>
-        <dl className="mt-8 grid max-w-md grid-cols-3 gap-3">
+        <p className="mt-3 max-w-sm text-muted">Cash out before the rocket crashes.</p>
+        <dl className="mt-5 grid max-w-md grid-cols-3 gap-2">
           {stats.map((s) => (
-            <div key={s.label} className="rounded-2xl border border-line bg-white/[0.03] px-4 py-3">
+            <div key={s.label} className="rounded-2xl border border-line bg-white/[0.03] px-3 py-2">
               <dt className="text-xs text-subtle">{s.label}</dt>
               <dd className={`mt-1 truncate font-display text-3xl font-semibold tabular-nums ${s.color}`}>
                 <motion.span
@@ -216,9 +216,9 @@ export function RocketCrash({
         tabIndex={0}
         onKeyDown={onKey}
         aria-label="Rocket Crash game. Press Space to launch or cash out."
-        className="order-first flex min-w-0 flex-col gap-4 rounded-3xl lg:order-none"
+        className="order-first flex min-w-0 flex-col gap-2 rounded-3xl lg:order-none"
       >
-        <div className={`relative aspect-[16/10] overflow-hidden rounded-[24px] border lg:aspect-auto lg:h-[clamp(180px,28vh,290px)] ${crashed ? "border-[#b42318]/60 bg-[#240e0e]" : "border-[#229ed9]/45 bg-[#09283d]"}`}>
+        <div className={`relative aspect-[16/8] overflow-hidden rounded-[24px] border lg:aspect-auto lg:h-[clamp(160px,23vh,235px)] ${crashed ? "border-[#b42318]/60 bg-[#240e0e]" : "border-[#229ed9]/45 bg-[#09283d]"}`}>
           <div
             aria-hidden
             className="absolute inset-0 opacity-[0.06] [background-image:repeating-linear-gradient(0deg,#fff_0_1px,transparent_1px_40px),repeating-linear-gradient(90deg,#fff_0_1px,transparent_1px_40px)]"

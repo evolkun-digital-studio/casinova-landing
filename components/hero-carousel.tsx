@@ -287,7 +287,7 @@ export function FeaturedGames() {
     <section aria-labelledby="featured-title" className="relative overflow-x-clip py-16 sm:py-20">
       <p
         id="featured-title"
-        className="text-center font-display text-[11px] font-medium uppercase tracking-[0.3em] text-muted"
+        className="text-center font-display text-[24px] font-medium uppercase tracking-[0.3em] text-muted"
       >
         Featured games
       </p>

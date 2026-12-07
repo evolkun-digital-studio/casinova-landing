@@ -26,12 +26,12 @@ function PlayingCard({ card }: { card: Card }) {
       aria-label={`${RANKS[card.r - 1]} of ${["spades", "hearts", "diamonds", "clubs"][card.s]}`}
       role="img"
     >
-      <span className="absolute left-3 top-2.5 text-center font-display text-2xl font-black leading-none">
+      <span className="absolute left-3 top-2.5 text-center font-display text-2xl font-semibold leading-none">
         {RANKS[card.r - 1]}
         <span className="block text-lg">{SUITS[card.s]}</span>
       </span>
       <span className="text-7xl leading-none">{SUITS[card.s]}</span>
-      <span className="absolute bottom-2.5 right-3 rotate-180 text-center font-display text-2xl font-black leading-none">
+      <span className="absolute bottom-2.5 right-3 rotate-180 text-center font-display text-2xl font-semibold leading-none">
         {RANKS[card.r - 1]}
         <span className="block text-lg">{SUITS[card.s]}</span>
       </span>
@@ -141,7 +141,7 @@ export function HigherLower({
                   {stats.map((s) => (
                     <div key={s.label} className="rounded-2xl border border-line bg-white/[0.03] px-4 py-3">
                       <dt className="text-xs text-subtle">{s.label}</dt>
-                      <dd className={`mt-1 font-display text-3xl font-black tabular-nums ${s.color}`}>
+                      <dd className={`mt-1 font-display text-3xl font-semibold tabular-nums ${s.color}`}>
                         <motion.span
                           key={String(s.value)}
                           initial={{ scale: 1.35, opacity: 0.4 }}
@@ -195,7 +195,7 @@ export function HigherLower({
                       layout
                       initial={{ opacity: 0, scale: 0.6 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      className={`flex h-9 w-7 items-center justify-center rounded-md bg-[#fffdf8] font-display text-[11px] font-black leading-none ring-1 ring-[#d9cdbd] ${
+                      className={`flex h-9 w-7 items-center justify-center rounded-md bg-[#fffdf8] font-display text-[11px] font-semibold leading-none ring-1 ring-[#d9cdbd] ${
                         h.s === 1 || h.s === 2 ? "text-[#b42318]" : "text-[#171411]"
                       }`}
                     >
@@ -208,7 +208,7 @@ export function HigherLower({
                 <p
                   role="status"
                   aria-live="polite"
-                  className={`min-h-6 text-center font-display font-bold ${
+                  className={`min-h-6 text-center font-display font-medium ${
                     msg.tone === "win" ? "text-lime" : msg.tone === "lose" ? "text-[#ff7a9a]" : "text-muted"
                   }`}
                 >
@@ -219,7 +219,7 @@ export function HigherLower({
                   <button
                     onClick={() => guess("hi")}
                     disabled={busy || !card}
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#b42318] px-6 font-display text-xs font-extrabold uppercase tracking-wide text-white shadow-[0_10px_24px_-8px_rgba(180,35,24,0.55)] transition hover:-translate-y-0.5 hover:bg-[#d13a2d] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#b42318] px-6 font-display text-xs font-medium uppercase tracking-wide text-white shadow-[0_10px_24px_-8px_rgba(180,35,24,0.55)] transition hover:-translate-y-0.5 hover:bg-[#d13a2d] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <ChevronUp className="h-5 w-5" />
                     Higher
@@ -227,7 +227,7 @@ export function HigherLower({
                   <button
                     onClick={() => guess("lo")}
                     disabled={busy || !card}
-                    className="inline-flex h-11 items-center gap-2 rounded-full border border-[#d9cdbd] bg-[#f6efe3] px-6 font-display text-xs font-extrabold uppercase tracking-wide text-[#302820] transition hover:-translate-y-0.5 hover:bg-[#fffaf2] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex h-11 items-center gap-2 rounded-full border border-[#d9cdbd] bg-[#f6efe3] px-6 font-display text-xs font-medium uppercase tracking-wide text-[#302820] transition hover:-translate-y-0.5 hover:bg-[#fffaf2] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <ChevronDown className="h-5 w-5" />
                     Lower

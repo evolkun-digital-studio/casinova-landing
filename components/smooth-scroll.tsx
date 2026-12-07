@@ -1,26 +1,53 @@
 "use client";
 
 import Lenis from "lenis";
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
+const NAV_OFFSET = -80;
+
+/** Public-site smooth scrolling; admin panels use native scrolling. */
 export function SmoothScroll() {
+  const lenisRef = useRef<Lenis | null>(null);
+  const pathname = usePathname();
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+
   useEffect(() => {
+    if (isAdmin) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      anchors: { offset: -80 },
+      lerp: 0.085, // lower = silkier glide
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4,
+      smoothWheel: true,
+      anchors: { offset: NAV_OFFSET },
+      autoRaf: true,
     });
-    let id = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      id = requestAnimationFrame(raf);
-    };
-    id = requestAnimationFrame(raf);
+    lenisRef.current = lenis;
+
+    // arriving with a hash (e.g. /#games from the blog) → glide to it once the page has laid out
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) setTimeout(() => lenis.scrollTo(target as HTMLElement, { offset: NAV_OFFSET }), 120);
+    }
+
     return () => {
-      cancelAnimationFrame(id);
       lenis.destroy();
+      lenisRef.current = null;
     };
-  }, []);
+  }, [isAdmin]);
+
+  // client-side route change (home ⇄ blog): start the new page at the top, or at its hash
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    lenis.resize();
+    const hash = window.location.hash;
+    const target = hash ? document.querySelector(hash) : null;
+    if (target) lenis.scrollTo(target as HTMLElement, { offset: NAV_OFFSET, immediate: true });
+    else lenis.scrollTo(0, { immediate: true });
+  }, [pathname]);
+
   return null;
 }

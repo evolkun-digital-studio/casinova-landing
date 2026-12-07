@@ -73,3 +73,30 @@ export const faqs = [
     a: "Chat with the team on WhatsApp any time, or message us on Telegram.",
   },
 ];
+
+// ---------------------------------------------------------------- welcome bonus
+// TODO: confirm these figures with the Casinova offers team before going live.
+export const welcomeBonus = {
+  eyebrow: "Welcome bonus",
+  headline: ["$3,950 in bonuses", "across 5 deposits", "+ up to 200 free spins"],
+};
+
+export const bonusSteps = [
+  { n: 1, label: "Sign up" },
+  { n: 2, label: "Activate bonus & make a deposit" },
+  { n: 3, label: "Enjoy the game & good luck!" },
+];
+
+export const welcomePackage = [
+  { deposit: "1st deposit", offer: "200% bonus up to $2,000 + up to 200 FS" },
+  { deposit: "2nd deposit", offer: "100% bonus up to $300" },
+  { deposit: "3rd deposit", offer: "50% bonus up to $400" },
+  { deposit: "4th deposit", offer: "50% bonus up to $500" },
+  { deposit: "5th deposit", offer: "25% bonus up to $750" },
+];
+
+export const stats = [
+  { value: 3000, suffix: "+", label: "Slots & live tables" },
+  { value: 100, suffix: "%", label: "Secure payments" },
+  { value: 24, suffix: "/7", label: "Support on WhatsApp" },
+];

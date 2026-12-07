@@ -17,7 +17,7 @@ export function LiveSite() {
   return (
     <section ref={ref} id="live" className="relative overflow-hidden py-20 sm:py-28">
       <div aria-hidden className="absolute left-1/2 top-1/3 -z-10 h-[800px] w-[800px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(19,149,28,0.3),transparent_62%)]" />
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal className="relative [perspective:1600px]">
           <motion.div
             style={{ rotateX: rotX, scale }}
@@ -53,7 +53,7 @@ export function LiveSite() {
                 href={links.site("live-site")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-16 items-center gap-3 rounded-full bg-pink px-9 font-display text-base font-extrabold uppercase tracking-wide text-ink shadow-[0_18px_50px_-8px_rgba(144,247,62,0.8)] ring-8 ring-ink transition hover:-translate-y-0.5 hover:bg-[#a6ff5c]"
+                className="group inline-flex h-16 items-center gap-3 rounded-full bg-pink px-9 font-display text-base font-medium uppercase tracking-wide text-ink shadow-[0_18px_50px_-8px_rgba(144,247,62,0.8)] ring-8 ring-ink transition hover:-translate-y-0.5 hover:bg-[#a6ff5c]"
               >
                 Open the live site
                 <ArrowUpRight className="h-5 w-5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

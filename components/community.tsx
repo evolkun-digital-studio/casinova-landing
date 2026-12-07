@@ -32,8 +32,8 @@ const socials = [
 
 export function Community() {
   return (
-    <section id="community" className="relative py-20 sm:py-28" aria-labelledby="community-title">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="community" className="relative scroll-mt-20 py-16 sm:py-24 lg:py-28" aria-labelledby="community-title">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
           <SectionTitle eyebrow="Community">
             <span id="community-title">Stay close</span>
@@ -47,13 +47,13 @@ export function Community() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group relative flex items-center gap-5 overflow-hidden rounded-3xl border border-line bg-panel/70 p-5 transition hover:-translate-y-1 hover:bg-panel-2 ${ring}`}
+                  className={`group relative flex items-center gap-5 overflow-hidden card-premium rounded-3xl p-5 transition duration-300 hover:-translate-y-1 ${ring}`}
                 >
                   <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${tone} text-white shadow-lg`}>
                     <Icon className="h-8 w-8" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-display text-xl font-black uppercase">{name}</span>
+                    <span className="block font-display text-xl font-semibold">{name}</span>
                     <span className="block text-sm text-muted">{caption}</span>
                   </span>
                   <ArrowUpRight className="h-5 w-5 text-subtle transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text" />

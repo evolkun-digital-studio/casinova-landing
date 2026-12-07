@@ -6,7 +6,7 @@ import { Reveal } from "./ui";
 const perks = [
   { icon: Gift, label: "Joining bonus", color: "text-[#8fddff]" },
   { icon: Zap, label: "Latest updates first", color: "text-[#5bc7f2]" },
-  { icon: Bell, label: "Exclusive offers", color: "text-white" },
+  { icon: Bell, label: "Exclusive offers", color: "text-lime" },
 ];
 
 const posts = [
@@ -17,54 +17,54 @@ const posts = [
 
 export function TelegramBonus() {
   return (
-    <section id="bonus" className="relative py-12 sm:py-20" aria-labelledby="bonus-title">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="bonus" className="relative scroll-mt-20 py-16 sm:py-24" aria-labelledby="bonus-title">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
-          <div className="grain relative isolate overflow-hidden rounded-[32px] border border-[#229ed9]/30 bg-white p-7 text-[#102b3d] shadow-[0_35px_100px_-35px_rgba(34,158,217,0.55)] sm:p-12 lg:p-16">
-            <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(91,199,242,0.5),transparent_65%)]" />
-            <div aria-hidden className="absolute -bottom-40 left-1/3 -z-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,136,204,0.3),transparent_65%)]" />
+          <div className="grain relative isolate overflow-hidden rounded-[32px] border border-[#2aabee]/25 bg-[linear-gradient(135deg,#0b1f2c_0%,#0a1620_55%,#08110b_100%)] p-6 text-text shadow-[0_40px_100px_-40px_rgba(34,158,217,0.6)] sm:p-12 lg:p-16">
+            <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(42,171,238,0.35),transparent_65%)]" />
+            <div aria-hidden className="absolute -bottom-40 left-1/3 -z-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(144,247,62,0.12),transparent_65%)]" />
 
-            <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
+            <div className="grid items-center gap-12 text-center lg:grid-cols-[1.15fr_1fr] lg:text-left">
               <div>
-                <p className="inline-flex items-center gap-2 rounded-full border border-[#229ed9]/20 bg-[#229ed9]/10 px-4 py-2 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-[#0879b5]">
+                <p className="inline-flex items-center gap-2 rounded-full border border-[#2aabee]/30 bg-[#2aabee]/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#7fd0f7]">
                   <TelegramIcon className="h-3.5 w-3.5" />
                   Official Telegram channel
                 </p>
                 <h2
                   id="bonus-title"
-                  className="mt-6 font-display text-[clamp(40px,6.5vw,60px)] font-black uppercase leading-[0.9] tracking-[-0.02em]"
+                  className="mt-6 font-display text-[clamp(34px,5vw,52px)] font-medium leading-[1.05] tracking-[-0.03em]"
                 >
-                  <span className="text-[#102b3d]">Join Telegram.</span>
+                  <span className="text-white">Join Telegram.</span>
                   <br />
-                  <span className="text-[#8fddff]">Get more bonus.</span>
+                  <span className="bg-gradient-to-r from-[#7fd0f7] to-[#2aabee] bg-clip-text text-transparent">Get more bonus.</span>
                 </h2>
-                <ul className="mt-8 flex flex-wrap gap-2">
+                <ul className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">
                   {perks.map(({ icon: Icon, label, color }) => (
                     <li
                       key={label}
-                      className="flex items-center gap-2 rounded-xl border border-[#229ed9]/15 bg-[#229ed9]/[0.06] px-4 py-3 text-sm font-semibold text-[#24485d]"
+                      className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-text/90 backdrop-blur"
                     >
                       <Icon className={`h-4 w-4 ${color}`} />
                       {label}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-10 flex flex-wrap items-center gap-4">
+                <div className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
                   <a
                     href={links.telegram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-14 items-center gap-3 rounded-full bg-[#229ed9] px-8 font-display text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_14px_40px_-8px_rgba(34,158,217,0.8)] transition hover:-translate-y-0.5 hover:bg-[#39b8ef]"
+                    className="btn-sheen inline-flex h-14 items-center gap-3 rounded-full bg-[#229ed9] px-8 text-sm font-medium uppercase tracking-[0.08em] text-white shadow-[0_14px_40px_-8px_rgba(34,158,217,0.8)] transition hover:-translate-y-0.5 hover:bg-[#39b8ef]"
                   >
                     <TelegramIcon className="h-5 w-5" />
                     Join now
                   </a>
-                  <span className="text-xs text-[#5f7582]">Bonus terms apply · 18+ only</span>
+                  <span className="text-xs text-subtle">Bonus terms apply · 18+ only</span>
                 </div>
               </div>
 
               {/* phone with channel preview */}
-              <div className="relative mx-auto w-full max-w-[340px]">
+              <div className="relative mx-auto w-full max-w-[290px] text-left sm:max-w-[340px]">
                 <div aria-hidden className="animate-float absolute -left-10 top-6 h-16 w-16" style={{ ["--r" as string]: "-20deg" }}>
                   <Coin className="h-full w-full" />
                 </div>
@@ -80,7 +80,7 @@ export function TelegramBonus() {
                         </svg>
                       </span>
                       <div>
-                        <p className="font-display text-sm font-extrabold text-white">Casinova Official</p>
+                        <p className="font-display text-sm font-medium text-white">Casinova Official</p>
                         <p className="text-[11px] text-[#8fddff]">channel</p>
                       </div>
                     </div>
@@ -89,13 +89,13 @@ export function TelegramBonus() {
                         <li key={p.title} className="rounded-2xl border border-white/10 bg-white/[0.09] p-3">
                           <div className="flex items-center gap-2">
                             <span className="h-2 w-2 rounded-full bg-[#5bc7f2]" />
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#b8e8ff]">{p.meta}</span>
+                            <span className="text-[10px] font-medium uppercase tracking-wider text-[#b8e8ff]">{p.meta}</span>
                           </div>
                           <p className="mt-1.5 text-sm font-semibold leading-snug text-white">{p.title}</p>
                         </li>
                       ))}
                     </ul>
-                    <div className="m-4 mt-1 rounded-2xl bg-[#229ed9] py-3 text-center font-display text-sm font-extrabold uppercase text-white">
+                    <div className="m-4 mt-1 rounded-2xl bg-[#229ed9] py-3 text-center font-display text-sm font-medium uppercase text-white">
                       Join channel
                     </div>
                   </div>

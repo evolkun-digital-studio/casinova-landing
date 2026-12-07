@@ -195,7 +195,7 @@ export function RocketCrash({
           {stats.map((s) => (
             <div key={s.label} className="rounded-2xl border border-line bg-white/[0.03] px-4 py-3">
               <dt className="text-xs text-subtle">{s.label}</dt>
-              <dd className={`mt-1 truncate font-display text-3xl font-black tabular-nums ${s.color}`}>
+              <dd className={`mt-1 truncate font-display text-3xl font-semibold tabular-nums ${s.color}`}>
                 <motion.span
                   key={String(s.value)}
                   initial={{ scale: 1.35, opacity: 0.4 }}
@@ -253,7 +253,7 @@ export function RocketCrash({
           )}
 
           <span
-            className={`absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border bg-black/35 px-3 py-1 font-display text-[11px] font-bold uppercase tracking-wider ${status.cls}`}
+            className={`absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border bg-black/35 px-3 py-1 font-display text-[11px] font-medium uppercase tracking-wider ${status.cls}`}
           >
             {flying && <span className={`h-1.5 w-1.5 rounded-full bg-[#5bc7f2] ${reduce ? "" : "animate-pulse"}`} />}
             {status.text}
@@ -263,13 +263,13 @@ export function RocketCrash({
             <motion.p
               animate={crashed && !reduce ? { x: [0, -10, 10, -6, 6, 0] } : { x: 0 }}
               transition={{ duration: 0.4 }}
-              className={`font-display text-[clamp(44px,7vh,64px)] font-black leading-none tabular-nums ${
+              className={`font-display text-[clamp(44px,7vh,64px)] font-semibold leading-none tabular-nums ${
                 phase === "cashed" ? "text-lime" : crashed ? "text-[#ff7a9a]" : "text-white"
               }`}
             >
               {fmt(mult)}
             </motion.p>
-            {crashed && <p className="mt-2 font-display text-sm font-black tracking-[0.3em] text-[#ff7a9a]">CRASHED</p>}
+            {crashed && <p className="mt-2 font-display text-sm font-semibold tracking-[0.3em] text-[#ff7a9a]">CRASHED</p>}
           </div>
 
           <AnimatePresence>
@@ -296,7 +296,7 @@ export function RocketCrash({
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.6 }}
-                className={`rounded-full px-2.5 py-1 font-display text-[11px] font-black tabular-nums ${
+                className={`rounded-full px-2.5 py-1 font-display text-[11px] font-semibold tabular-nums ${
                   p.x >= 2 ? "bg-lime/15 text-lime" : p.x >= 1.2 ? "bg-cyan/15 text-cyan" : "bg-[#ff7a9a]/15 text-[#ff7a9a]"
                 }`}
               >
@@ -314,7 +314,7 @@ export function RocketCrash({
               disabled={flying}
               aria-label={`Stake ${s} points`}
               aria-pressed={stake === s}
-                className={`h-11 min-w-11 rounded-full px-4 font-display text-sm font-extrabold tabular-nums transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                className={`h-11 min-w-11 rounded-full px-4 font-display text-sm font-medium tabular-nums transition disabled:cursor-not-allowed disabled:opacity-60 ${
                 stake === s ? "bg-[#1261a0] text-white" : "border border-[#229ed9]/35 bg-[#0f3c59] text-[#c9edff] hover:bg-[#145273]"
               }`}
             >
@@ -333,7 +333,7 @@ export function RocketCrash({
               value={auto}
               onChange={(e) => setAuto(e.target.value)}
               disabled={flying}
-              className="h-11 w-20 rounded-xl border border-line bg-ink-2 px-2 text-center font-display font-bold tabular-nums text-text disabled:opacity-60"
+              className="h-11 w-20 rounded-xl border border-line bg-ink-2 px-2 text-center font-display font-medium tabular-nums text-text disabled:opacity-60"
             />
             x
           </label>
@@ -342,7 +342,7 @@ export function RocketCrash({
         <p
           role="status"
           aria-live="polite"
-          className={`min-h-6 font-display font-bold ${
+          className={`min-h-6 font-display font-medium ${
                 msg.tone === "win" ? "text-[#5bc7f2]" : msg.tone === "lose" ? "text-[#ff7a9a]" : "text-muted"
           }`}
         >
@@ -352,7 +352,7 @@ export function RocketCrash({
         {broke ? (
           <button
             onClick={() => onWallet(() => 1000)}
-            className="inline-flex h-14 w-full items-center justify-center rounded-full bg-gold px-8 font-display text-sm font-extrabold uppercase tracking-wide text-ink transition hover:-translate-y-0.5 sm:w-auto"
+            className="inline-flex h-14 w-full items-center justify-center rounded-full bg-gold px-8 font-display text-sm font-medium uppercase tracking-wide text-ink transition hover:-translate-y-0.5 sm:w-auto"
           >
             Refill to 1000 points
           </button>
@@ -360,7 +360,7 @@ export function RocketCrash({
           <button
             onClick={main}
             disabled={!flying && wallet < stake}
-            className={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full px-8 font-display text-sm font-extrabold uppercase tracking-wide text-ink transition hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto ${
+            className={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full px-8 font-display text-sm font-medium uppercase tracking-wide text-ink transition hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto ${
               crashed ? "bg-[#b42318] text-white shadow-[0_12px_34px_-8px_rgba(180,35,24,0.65)]" : flying ? "bg-[#229ed9] text-white shadow-[0_12px_34px_-8px_rgba(34,158,217,0.65)]" : "bg-[#1261a0] text-white shadow-[0_12px_34px_-8px_rgba(18,97,160,0.65)]"
             }`}
           >

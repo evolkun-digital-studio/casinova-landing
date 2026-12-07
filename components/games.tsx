@@ -33,8 +33,8 @@ export function Games() {
   const [tab, setTab] = useState<"casino" | "sports">("casino");
 
   return (
-    <section id="games" className="relative py-20 sm:py-28" aria-labelledby="games-title">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="games" className="relative scroll-mt-20 py-16 sm:py-24 lg:py-28" aria-labelledby="games-title">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* category chips */}
         <Reveal>
           <ul className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
@@ -46,7 +46,7 @@ export function Games() {
                     href={links.casino}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-xl border border-line bg-panel/70 px-4 py-3 font-display text-sm font-bold transition hover:border-pink/40 hover:bg-panel-2"
+                    className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-lime/40 hover:bg-white/[0.06]"
                   >
                     <Icon className={`h-4 w-4 ${catColors[i]}`} />
                     {c.label}
@@ -71,7 +71,7 @@ export function Games() {
                   role="tab"
                   aria-selected={tab === t}
                   onClick={() => setTab(t)}
-                  className={`relative h-11 rounded-full px-6 font-display text-sm font-extrabold uppercase tracking-wide transition ${
+                  className={`relative h-11 rounded-full px-6 font-display text-sm font-medium uppercase tracking-wide transition ${
                     tab === t ? "text-ink" : "text-muted hover:text-text"
                   }`}
                 >
@@ -107,7 +107,7 @@ export function Games() {
                     rel="noopener noreferrer"
                     onMouseMove={tilt}
                     onMouseLeave={untilt}
-                    className="group block overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-panel-2 to-panel p-2 transition-[transform,border-color] duration-300 ease-out hover:border-pink/50"
+                    className="group block overflow-hidden card-premium rounded-3xl p-2 transition-[transform,border-color] duration-300 ease-out hover:border-pink/50"
                   >
                     <div className="relative aspect-[204/328] overflow-hidden rounded-2xl">
                       <Image
@@ -125,7 +125,7 @@ export function Games() {
                     </div>
                     <div className="flex items-center justify-between px-2 pb-1 pt-3">
                       <div className="min-w-0">
-                        <p className="truncate font-display text-sm font-extrabold uppercase">{g.name}</p>
+                        <p className="truncate font-display text-sm font-medium">{g.name}</p>
                         <p className="text-xs text-subtle">{g.provider}</p>
                       </div>
                       <span className="flex shrink-0 items-center gap-1 rounded-full bg-lime/10 px-2 py-1 text-[11px] font-semibold text-lime">
@@ -165,7 +165,7 @@ export function Games() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/10 to-transparent" />
                     <div className="absolute inset-x-5 bottom-4 flex items-center justify-between">
-                      <span className="font-display text-xl font-black uppercase">{s.name}</span>
+                      <span className="font-display text-xl font-semibold">{s.name}</span>
                       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cyan text-ink">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>

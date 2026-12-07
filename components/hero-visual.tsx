@@ -89,8 +89,8 @@ function RouletteWheel() {
             y={svgNumber(y)}
             fill="#fff"
             fontSize="10"
-            fontWeight="600"
-            fontFamily="Montserrat, sans-serif"
+            fontWeight="500"
+            fontFamily="Inter, sans-serif"
             textAnchor="middle"
             dominantBaseline="central"
             transform={`rotate(${svgNumber(i * step)} ${svgNumber(x)} ${svgNumber(y)})`}
@@ -208,7 +208,7 @@ export function HeroVisual() {
       transition={{ duration: 1, ease: EASE }}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative mx-auto h-[380px] w-full max-w-[640px] lg:h-[600px]"
+      className="relative mx-auto h-[380px] w-full max-w-[600px] lg:h-[540px]"
       aria-hidden
     >
       {/* big soft glow */}

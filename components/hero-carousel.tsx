@@ -149,7 +149,7 @@ export function HeroCarousel() {
                   </div>
                   <div className="flex h-14 items-center justify-between gap-2 border-t border-white/10 bg-gradient-to-b from-panel-2 to-panel px-3 text-left">
                     <div className="min-w-0">
-                      <p className="truncate font-display text-[13px] font-black uppercase leading-tight">{s.name}</p>
+                      <p className="truncate font-display text-[13px] font-semibold leading-tight">{s.name}</p>
                       <p className="truncate text-[11px] text-subtle">{s.sub}</p>
                     </div>
                     {s.players !== undefined && (
@@ -181,7 +181,7 @@ export function HeroCarousel() {
           href={current.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 min-w-[200px] items-center justify-center gap-2 rounded-full border border-pink/40 bg-pink/10 px-5 font-display text-xs font-extrabold uppercase tracking-wide text-pink-soft transition hover:bg-pink/20"
+          className="inline-flex h-11 min-w-[200px] items-center justify-center gap-2 rounded-full border border-pink/40 bg-pink/10 px-5 font-display text-xs font-medium uppercase tracking-wide text-pink-soft transition hover:bg-pink/20"
           aria-live="polite"
         >
           <Play className="h-3.5 w-3.5 fill-current" />
@@ -213,7 +213,7 @@ export function HeroCarousel() {
 /** Short section directly under the hero that hosts the carousel. */
 export function FeaturedGames() {
   return (
-    <section aria-labelledby="featured-title" className="relative overflow-x-clip pb-16 pt-4 sm:pb-20">
+    <section aria-labelledby="featured-title" className="relative overflow-x-clip py-16 sm:py-20">
       <p
         id="featured-title"
         className="text-center font-display text-[11px] font-medium uppercase tracking-[0.3em] text-muted"

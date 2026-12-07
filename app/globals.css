@@ -289,6 +289,8 @@ html.lenis body {
 .rt blockquote { border-left: 3px solid currentColor; padding-left: 1.1em; margin: 1.2em 0; font-size: 1.1em; }
 .rt hr { border: 0; border-top: 1px solid var(--color-line); margin: 2em 0; }
 .rt img { max-width: 100%; height: auto; border-radius: 14px; margin: 1.2em auto; display: block; }
+.rt img[data-align="left"] { margin-left: 0; margin-right: auto; }
+.rt img[data-align="right"] { margin-left: auto; margin-right: 0; }
 .rt code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; padding: 0.15em 0.35em; border-radius: 6px; }
 .rt pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; padding: 1em 1.2em; border-radius: 12px; overflow-x: auto; margin: 1.2em 0; }
 .rt pre code { padding: 0; background: none; }

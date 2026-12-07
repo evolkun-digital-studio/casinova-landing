@@ -2,10 +2,10 @@
 
 import { ChevronsDown, ChevronsRight } from "lucide-react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { Fragment, type CSSProperties, type PointerEvent } from "react";
-import { bonusSteps, links, welcomeBonus } from "@/lib/content";
-import { Coin, TelegramIcon } from "./brand-icons";
-import { BonusWheel } from "./bonus-wheel";
+import { Fragment, type PointerEvent } from "react";
+import { bonusSteps, links } from "@/lib/content";
+import { TelegramIcon } from "./brand-icons";
+import { RouletteDemo } from "./roulette-demo";
 import { JungleScene } from "./jungle-scene";
 import { PillButton } from "./ui";
 
@@ -49,10 +49,10 @@ export function Hero() {
             id="hero-title"
             className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] text-white sm:text-[36px] lg:text-[42px] xl:text-[46px]"
           >
-            {welcomeBonus.headline.map((line, i) => (
+            {["Beyond the Ordinary.", "Explore the Game."].map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.06em] sm:whitespace-nowrap">
                 <motion.span
-                  className={`block ${i === 0 ? "text-white" : i === 1 ? "text-white/95" : "bg-gradient-to-r from-[#ffe7a1] to-[#e8b93a] bg-clip-text text-transparent"}`}
+                  className={`block ${i === 0 ? "text-white" : "bg-gradient-to-r from-[#ffe7a1] to-[#e8b93a] bg-clip-text text-transparent"}`}
                   initial={reduce ? false : { y: "105%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease: EASE }}
@@ -70,7 +70,7 @@ export function Hero() {
 
           <motion.div {...rise(0.65)} className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <PillButton href={links.site("hero")} className="btn-sheen w-full sm:w-auto">
-              Get bonus
+              Explore games
             </PillButton>
             <a
               href="#bonus"
@@ -81,9 +81,9 @@ export function Hero() {
             </a>
           </motion.div>
 
-          <motion.p {...rise(0.75)} className="mt-5 text-xs text-subtle">
+          {/* <motion.p {...rise(0.75)} className="mt-5 text-xs text-subtle">
             18+ · Bonus terms apply · Play responsibly
-          </motion.p>
+          </motion.p> */}
         </div>
 
         {/* wheel */}
@@ -94,19 +94,7 @@ export function Hero() {
           transition={{ duration: 1.3, delay: 0.1, ease: EASE }}
           style={{ x: wheelX, y: wheelY }}
         >
-          <BonusWheel />
-          {/* stone ledge under the wheel */}
-          <div aria-hidden className="mx-auto -mt-[6%] h-6 w-[62%] rounded-[50%] bg-black/60 blur-xl" />
-
-          <div aria-hidden className="animate-float absolute left-[2%] top-[14%] hidden h-12 w-12 sm:block lg:-left-[4%]" style={{ "--r": "-16deg" } as CSSProperties}>
-            <Coin className="h-full w-full" />
-          </div>
-          <div aria-hidden className="animate-float absolute bottom-[18%] right-[0%] h-10 w-10 opacity-90 sm:h-14 sm:w-14" style={{ "--r": "14deg", animationDelay: "1.6s" } as CSSProperties}>
-            <Coin className="h-full w-full" />
-          </div>
-          <div aria-hidden className="animate-float absolute right-[10%] top-[2%] h-8 w-8 opacity-60 blur-[1.5px]" style={{ "--r": "28deg", animationDelay: "0.8s" } as CSSProperties}>
-            <Coin className="h-full w-full" />
-          </div>
+          <RouletteDemo />
         </motion.div>
       </div>
 
@@ -115,26 +103,24 @@ export function Hero() {
         initial="hidden"
         animate="show"
         variants={{ show: { transition: { staggerChildren: 0.12, delayChildren: 0.85 } } }}
-        className="relative mx-auto grid max-w-6xl gap-3 px-5 pb-16 sm:px-8 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch md:gap-2 md:pb-20 lg:px-10"
+        className="relative mx-auto grid max-w-6xl gap-3 px-5 pb-16 sm:px-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] md:items-stretch md:gap-2 md:pb-20 lg:px-10"
       >
         {bonusSteps.map((s, i) => (
           <Fragment key={s.n}>
             <motion.li
               variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}
-              className="group relative flex h-full items-center gap-5 overflow-hidden md:flex-col md:items-start md:gap-3 lg:flex-row lg:items-center lg:gap-5 rounded-2xl border border-[#c58a32]/30 bg-[linear-gradient(180deg,rgba(64,44,24,0.92),rgba(30,21,12,0.95))] px-6 py-5 shadow-[inset_0_1px_0_rgba(255,220,150,0.12),0_24px_50px_-24px_rgba(0,0,0,0.95)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#e8b93a]/55 md:px-5 lg:px-7"
+              className="group relative flex h-full items-center gap-5 overflow-hidden md:flex-col md:items-start md:gap-3 lg:flex-row lg:items-center lg:gap-5 card-premium rounded-3xl px-6 py-5 text-text transition duration-300 hover:-translate-y-1 hover:border-lime/50 md:px-5 lg:px-7"
             >
-              {/* wood grain */}
-              <span aria-hidden className="absolute inset-0 opacity-[0.12] [background-image:repeating-linear-gradient(176deg,transparent_0px,transparent_7px,rgba(255,200,120,0.5)_8px,transparent_9px)]" />
-              <span className="relative text-[44px] font-medium leading-none text-transparent [-webkit-text-stroke:0] bg-gradient-to-b from-[#ffe7a1] to-[#c98f22] bg-clip-text tabular-nums sm:text-5xl">
+              <span className="relative text-[44px] font-medium leading-none text-lime tabular-nums sm:text-5xl">
                 {s.n}
               </span>
-              <span className="relative text-[15px] uppercase leading-snug tracking-[0.04em] text-[#f6ead2]">{s.label}</span>
+              <span className="relative text-[15px] uppercase leading-snug tracking-[0.04em] text-text">{s.label}</span>
             </motion.li>
             {i < bonusSteps.length - 1 && (
               <motion.li
                 aria-hidden
                 variants={{ hidden: { opacity: 0 }, show: { opacity: 1 } }}
-                className="flex items-center justify-center text-[#e8b93a]/45"
+                className="flex items-center justify-center text-lime"
               >
                 <ChevronsDown className="h-5 w-5 md:hidden" />
                 <ChevronsRight className="hidden h-6 w-6 md:block" />

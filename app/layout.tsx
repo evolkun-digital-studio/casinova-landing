@@ -12,9 +12,9 @@ const LANDING = "https://thecasinova.com"; // change if the landing page lives o
 
 export const metadata: Metadata = {
   metadataBase: new URL(LANDING),
-  title: "Casinova — Live Casino & Sports Betting | Join for Bonus",
+  title: "Casinova — Live Casino & Sports Betting",
   description:
-    "Play live roulette, teen patti, blackjack and bet on cricket and football at Casinova. Join our Telegram for a joining bonus and the latest updates.",
+    "Play live roulette, teen patti, blackjack and bet on cricket and football at Casinova. Join our Telegram for the latest updates.",
   keywords: [
     "Casinova",
     "online casino",
@@ -23,7 +23,6 @@ export const metadata: Metadata = {
     "teen patti online",
     "sports betting",
     "cricket betting",
-    "casino joining bonus",
     "online casino UAE",
   ],
   alternates: { canonical: "/" },
@@ -32,13 +31,13 @@ export const metadata: Metadata = {
     url: LANDING,
     siteName: "Casinova",
     title: "Casinova — Live Casino & Sports Betting",
-    description: "Live tables, sports and a joining bonus for our Telegram community.",
+    description: "Live tables, sports and community updates.",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Casinova" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Casinova — Live Casino & Sports Betting",
-    description: "Live tables, sports and a joining bonus for our Telegram community.",
+    description: "Live tables, sports and community updates.",
     images: ["/og-image.jpg"],
   },
   robots: { index: true, follow: true },

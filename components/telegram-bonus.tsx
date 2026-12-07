@@ -4,15 +4,15 @@ import { Coin, TelegramIcon } from "./brand-icons";
 import { Reveal } from "./ui";
 
 const perks = [
-  { icon: Gift, label: "Joining bonus", color: "text-[#8fddff]" },
+  { icon: Gift, label: "Community news", color: "text-[#8fddff]" },
   { icon: Zap, label: "Latest updates first", color: "text-[#5bc7f2]" },
-  { icon: Bell, label: "Exclusive offers", color: "text-lime" },
+  { icon: Bell, label: "Game highlights", color: "text-lime" },
 ];
 
 const posts = [
-  { title: "Your joining bonus is waiting", meta: "Pinned", accent: "bg-pink" },
+  { title: "Welcome to the Casinova community", meta: "Pinned", accent: "bg-pink" },
   { title: "New live table added: Dragon Tiger", meta: "Today", accent: "bg-lime" },
-  { title: "Today's offers are live on the site", meta: "Today", accent: "bg-cyan" },
+  { title: "Explore games on Casinova", meta: "Today", accent: "bg-cyan" },
 ];
 
 export function TelegramBonus() {
@@ -36,7 +36,7 @@ export function TelegramBonus() {
                 >
                   <span className="text-white">Join Telegram.</span>
                   <br />
-                  <span className="bg-gradient-to-r from-[#7fd0f7] to-[#2aabee] bg-clip-text text-transparent">Get more bonus.</span>
+                  <span className="bg-gradient-to-r from-[#7fd0f7] to-[#2aabee] bg-clip-text text-transparent">Stay in the loop.</span>
                 </h2>
                 <ul className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">
                   {perks.map(({ icon: Icon, label, color }) => (
@@ -59,7 +59,7 @@ export function TelegramBonus() {
                     <TelegramIcon className="h-5 w-5" />
                     Join now
                   </a>
-                  <span className="text-xs text-subtle">Bonus terms apply · 18+ only</span>
+                  <span className="text-xs text-subtle">Play responsibly · 18+ only</span>
                 </div>
               </div>
 

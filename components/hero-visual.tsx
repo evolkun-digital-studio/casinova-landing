@@ -41,7 +41,7 @@ function pocketPath(i: number) {
   return `M${svgNumber(x0)} ${svgNumber(y0)} A${R_POCKET_OUT} ${R_POCKET_OUT} 0 0 1 ${svgNumber(x1)} ${svgNumber(y1)} L${svgNumber(x2)} ${svgNumber(y2)} A${R_POCKET_IN} ${R_POCKET_IN} 0 0 0 ${svgNumber(x3)} ${svgNumber(y3)}Z`;
 }
 
-function RouletteWheel() {
+export function RouletteWheel() {
   const step = 360 / ORDER.length;
   return (
     <svg viewBox="0 0 440 440" className="h-full w-full" aria-hidden>

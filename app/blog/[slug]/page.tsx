@@ -258,11 +258,11 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
 
           <div className="mt-14 flex flex-col items-start gap-5 rounded-3xl border border-line bg-gradient-to-r from-[#1b2a17] to-[#101510] p-7 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm uppercase tracking-[0.18em] text-lime">Welcome bonus</p>
-              <p className="mt-1 text-lg text-white">Up to $3,950 across 5 deposits + 200 free spins</p>
+              <p className="text-sm uppercase tracking-[0.18em] text-lime">Explore Casinova</p>
+              <p className="mt-1 text-lg text-white">Discover games and sports in one place</p>
             </div>
             <PillButton href={links.site(`blog-${post.slug}`)} className="shrink-0">
-              Get bonus
+              Explore games
             </PillButton>
           </div>
         </div>

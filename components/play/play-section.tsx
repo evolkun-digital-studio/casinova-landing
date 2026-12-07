@@ -115,7 +115,7 @@ export function PlaySection() {
                 className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#f1c66b] hover:underline"
               >
                 <TelegramIcon className="h-4 w-4" />
-                Nice run! Claim your real joining bonus on Telegram →
+                Nice run! Join the community on Telegram →
               </a>
             )}
           </div>

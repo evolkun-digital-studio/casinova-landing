@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { getPublishedPosts } from "@/lib/server/blog-store";
 import { links } from "@/lib/content";
-import { InstagramIcon, TelegramIcon, WhatsAppIcon } from "./brand-icons";
+import { InstagramIcon, TelegramIcon } from "./brand-icons";
 
 const explore = [
-  { href: "/#welcome", label: "Welcome bonus" },
   { href: "/#games", label: "Games" },
   { href: "/#play", label: "Play free" },
   { href: "/#faq", label: "FAQ" },
@@ -30,7 +29,6 @@ export async function Footer() {
             {[
               { href: links.telegram, Icon: TelegramIcon, label: "Telegram", tone: "text-[#2aabee] hover:bg-[#229ed9]/10" },
               { href: links.instagram, Icon: (p: { className?: string }) => <InstagramIcon {...p} gradient />, label: "Instagram", tone: "hover:bg-white/10" },
-              { href: links.whatsapp, Icon: WhatsAppIcon, label: "WhatsApp", tone: "text-[#25d366] hover:bg-[#25d366]/10" },
             ].map(({ href, Icon, label, tone }) => (
               <a
                 key={label}
@@ -83,7 +81,7 @@ export async function Footer() {
             <span className="rounded-full border-2 border-gold px-2 py-0.5 text-xs font-semibold text-gold">18+</span>
             Responsible gaming
           </a>
-          <p className="mt-4 text-xs leading-relaxed text-subtle">Gambling can be addictive. Bonus terms apply.</p>
+          <p className="mt-4 text-xs leading-relaxed text-subtle">Gambling can be addictive. Play responsibly.</p>
         </div>
       </div>
 

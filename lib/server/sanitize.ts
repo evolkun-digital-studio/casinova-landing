@@ -14,7 +14,7 @@ export function sanitizeArticleHtml(html: string): string {
     ],
     allowedAttributes: {
       a: ["href", "target", "rel"],
-      img: ["src", "alt", "title", "width", "height"],
+      img: ["src", "alt", "title", "width", "height", "data-align"],
       div: ["data-callout", "data-media-text", "data-side", "data-mt-body"],
       th: ["colspan", "rowspan", "colwidth"],
       td: ["colspan", "rowspan", "colwidth"],

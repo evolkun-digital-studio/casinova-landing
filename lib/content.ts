@@ -9,8 +9,8 @@ export const links = {
   site: (campaign = "landing") => `${SITE_URL}/${utm(campaign)}`,
   casino: `${SITE_URL}/casino-home${utm("games")}`,
   // TODO: replace with the real handles
-  telegram: "https://t.me/YOUR_TELEGRAM_CHANNEL",
-  instagram: "https://www.instagram.com/YOUR_INSTAGRAM",
+  telegram: "https://t.me/+OeU-bGu44SNjNmE0",
+  instagram: "https://www.instagram.com/the.casinova/",
   whatsapp: "https://wa.me/971XXXXXXXXX",
   responsibleGaming: `${SITE_URL}/responsible-gaming`,
 };
@@ -53,8 +53,8 @@ export const categories = [
 
 export const faqs = [
   {
-    q: "How do I get the joining bonus?",
-    a: "Join the Casinova Telegram channel, sign up on thecasinova.com and follow the steps posted in the channel. Bonus terms apply.",
+    q: "How can I join the community?",
+    a: "Join the Casinova Telegram channel for community updates.",
   },
   {
     q: "What games can I play on Casinova?",
@@ -62,7 +62,7 @@ export const faqs = [
   },
   {
     q: "Is Casinova secure?",
-    a: "Casinova uses secure, encrypted payments and protects your account data. Support is available around the clock on WhatsApp.",
+    a: "Casinova uses secure, encrypted payments and protects your account data. ",
   },
   {
     q: "Are the free games real money?",
@@ -70,7 +70,7 @@ export const faqs = [
   },
   {
     q: "How can I contact support?",
-    a: "Chat with the team on WhatsApp any time, or message us on Telegram.",
+    a: "Message us on Telegram.",
   },
 ];
 
@@ -83,7 +83,7 @@ export const welcomeBonus = {
 
 export const bonusSteps = [
   { n: 1, label: "Sign up" },
-  { n: 2, label: "Activate bonus & make a deposit" },
+  { n: 2, label: "Explore the games" },
   { n: 3, label: "Enjoy the game & good luck!" },
 ];
 
@@ -98,5 +98,5 @@ export const welcomePackage = [
 export const stats = [
   { value: 3000, suffix: "+", label: "Slots & live tables" },
   { value: 100, suffix: "%", label: "Secure payments" },
-  { value: 24, suffix: "/7", label: "Support on WhatsApp" },
+  { value: 24, suffix: "/7", label: "Community" },
 ];

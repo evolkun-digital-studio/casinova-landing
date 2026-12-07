@@ -9,7 +9,6 @@ import { links } from "@/lib/content";
 import { TelegramIcon } from "./brand-icons";
 
 const nav = [
-  { href: "/#welcome", label: "Bonus" },
   { href: "/#games", label: "Games" },
   { href: "/#play", label: "Play free" },
   { href: "/#community", label: "Community" },
@@ -76,7 +75,7 @@ export function Navbar() {
             rel="noopener noreferrer"
             className="btn-sheen inline-flex h-10 items-center whitespace-nowrap rounded-full bg-lime px-4 text-xs font-medium uppercase tracking-[0.08em] text-ink shadow-[0_8px_30px_-8px_rgba(144,247,62,0.7)] transition hover:-translate-y-0.5 hover:bg-[#a6ff5c] sm:h-11 sm:px-5 sm:text-sm"
           >
-            Get bonus
+            Explore games
           </a>
           <button
             type="button"

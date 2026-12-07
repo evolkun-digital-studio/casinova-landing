@@ -7,8 +7,6 @@ import { FeaturedGames } from "@/components/hero-carousel";
 import { PlaySection } from "@/components/play/play-section";
 import { Navbar } from "@/components/navbar";
 import { TelegramBonus } from "@/components/telegram-bonus";
-import { WhatsAppFab } from "@/components/whatsapp-fab";
-import { WelcomePackage } from "@/components/welcome-package";
 import { BlogTeaser } from "@/components/blog-teaser";
 import { faqs, links } from "@/lib/content";
 
@@ -21,7 +19,7 @@ const jsonLd = {
       name: "Casinova",
       url: "https://thecasinova.com",
       logo: "https://thecasinova.com/brand/casinova-logo.png",
-      sameAs: [links.telegram, links.instagram, links.whatsapp],
+      sameAs: [links.telegram, links.instagram],
     },
     {
       "@type": "WebSite",
@@ -48,7 +46,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <WelcomePackage />
         <div aria-hidden className="section-divider mx-auto max-w-5xl" />
         <FeaturedGames />
         <Games />
@@ -60,7 +57,6 @@ export default function Home() {
         <Faq />
       </main>
       <Footer />
-      <WhatsAppFab />
     </>
   );
 }

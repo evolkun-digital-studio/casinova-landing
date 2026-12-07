@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Play, Users } from "lucide-react";
 import { motion, useReducedMotion, type PanInfo } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { casinoGames, links, sports } from "@/lib/content";
 import { GameTag } from "./ui";
 
@@ -38,19 +38,25 @@ const slides: Slide[] = [
 
 const N = slides.length;
 
-/** shortest signed distance from the active slide, so the ring loops */
-function offsetOf(i: number, active: number) {
-  let d = i - active;
-  if (d > N / 2) d -= N;
-  if (d < -N / 2) d += N;
-  return d;
+/** Wrap a continuous position around the ring, keeping the seam behind the cards. */
+function offsetOf(i: number, position: number) {
+  return ((i - position + N / 2) % N + N) % N - N / 2;
 }
 
 export function HeroCarousel() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [step, setStep] = useState(210); // px between cards; smaller on phones
+  const [step, setStep] = useState(210);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const position = useRef(0);
+  const target = useRef(0);
+  const frame = useRef(0);
+  const lastFrame = useRef(0);
+  const snapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const gesture = useRef({ started: 0, last: 0, released: false });
+  const activeRef = useRef(0);
 
   useEffect(() => {
     const fit = () => setStep(window.innerWidth < 640 ? 118 : window.innerWidth < 1024 ? 170 : 210);
@@ -59,7 +65,80 @@ export function HeroCarousel() {
     return () => window.removeEventListener("resize", fit);
   }, []);
 
-  const go = useCallback((dir: number) => setActive((a) => (a + dir + N) % N), []);
+  const render = useCallback(() => {
+    cardsRef.current.forEach((card, i) => {
+      if (!card) return;
+      const o = offsetOf(i, position.current);
+      const distance = Math.abs(o);
+      const opacity = Math.max(0, Math.min(1, 3.5 - distance));
+      const scale = Math.max(0.55, 1 - distance * 0.11);
+      card.style.transform = `translate3d(calc(-50% + ${o * step}px), -50%, ${-distance * 30}px) rotateY(${reduce ? 0 : o * -22}deg) scale(${scale})`;
+      card.style.opacity = String(opacity);
+      card.style.filter = `brightness(${Math.max(0.3, 1 - distance * 0.2)})`;
+      card.style.zIndex = String(20 - Math.round(distance * 2));
+      card.style.pointerEvents = opacity < 0.1 ? "none" : "auto";
+    });
+    const next = ((Math.round(position.current) % N) + N) % N;
+    if (next !== activeRef.current) {
+      activeRef.current = next;
+      setActive(next);
+    }
+  }, [step, reduce]);
+
+  const animate = useCallback(function tick(time: number) {
+    const dt = lastFrame.current ? Math.min(time - lastFrame.current, 64) : 16.67;
+    lastFrame.current = time;
+    const remaining = target.current - position.current;
+    position.current += remaining * (reduce ? 1 : 1 - Math.exp(-dt / 170));
+    if (Math.abs(remaining) < 0.001) position.current = target.current;
+    render();
+    if (position.current !== target.current) frame.current = requestAnimationFrame(tick);
+    else { frame.current = 0; lastFrame.current = 0; }
+  }, [reduce, render]);
+
+  const start = useCallback(() => {
+    if (!frame.current) frame.current = requestAnimationFrame(animate);
+  }, [animate]);
+
+  useEffect(() => {
+    render();
+    return () => { cancelAnimationFrame(frame.current); frame.current = 0; lastFrame.current = 0; };
+  }, [render]);
+
+  const go = useCallback((dir: number) => {
+    if (snapTimer.current) clearTimeout(snapTimer.current);
+    target.current = Math.round(target.current) + dir;
+    start();
+  }, [start]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey) return;
+      const now = performance.now();
+      const state = gesture.current;
+      if (now - state.last > 250) { state.started = now; state.released = false; }
+      state.last = now;
+      // A sustained vertical gesture returns control to the page; a pause starts a new gesture.
+      const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      if (!horizontal && now - state.started > 1800) state.released = true;
+      if (state.released) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const delta = horizontal ? event.deltaX : event.deltaY;
+      const pixels = delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+      target.current += Math.max(-1.5, Math.min(1.5, pixels / 250));
+      start();
+      if (snapTimer.current) clearTimeout(snapTimer.current);
+      snapTimer.current = setTimeout(() => { target.current = Math.round(target.current); start(); }, 160);
+    };
+    stage.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      stage.removeEventListener("wheel", onWheel);
+      if (snapTimer.current) clearTimeout(snapTimer.current);
+    };
+  }, [start]);
 
   useEffect(() => {
     if (paused || reduce) return;
@@ -89,6 +168,7 @@ export function HeroCarousel() {
       <div aria-hidden className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(144,247,62,0.35),transparent_65%)] blur-2xl" />
 
       <motion.div
+        ref={stageRef}
         className="relative h-[330px] cursor-grab touch-pan-y [perspective:1400px] active:cursor-grabbing sm:h-[420px]"
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
@@ -98,29 +178,19 @@ export function HeroCarousel() {
         {slides.map((s, i) => {
           const o = offsetOf(i, active);
           const abs = Math.abs(o);
-          const hidden = abs > 3;
           const isActive = o === 0;
           return (
-            <motion.div
+            <div
               key={s.name}
+              ref={(el) => { cardsRef.current[i] = el; }}
               className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]"
-              initial={false}
-              animate={{
-                x: `calc(-50% + ${o * step}px)`,
-                y: "-50%",
-                rotateY: reduce ? 0 : o * -22,
-                scale: isActive ? 1 : 1 - abs * 0.11,
-                opacity: hidden ? 0 : 1,
-                filter: isActive ? "brightness(1)" : `brightness(${1 - abs * 0.2})`,
-              }}
-              transition={{ type: "spring", stiffness: 160, damping: 24, mass: 0.9 }}
-              style={{ zIndex: 20 - abs, pointerEvents: hidden ? "none" : "auto" }}
+              style={{ transform: `translate3d(calc(-50% + ${o * step}px), -50%, ${-abs * 30}px) rotateY(${reduce ? 0 : o * -22}deg) scale(${Math.max(0.55, 1 - abs * 0.11)})`, opacity: Math.max(0, Math.min(1, 3.5 - abs)), zIndex: 20 - abs, willChange: "transform, opacity" }}
               aria-hidden={!isActive}
             >
               <button
                 type="button"
                 tabIndex={isActive ? -1 : 0}
-                onClick={() => !isActive && setActive(i)}
+                onClick={() => { if (!isActive) { target.current = Math.round(position.current) + offsetOf(i, Math.round(position.current)); start(); } }}
                 className="block"
                 aria-label={isActive ? undefined : `Show ${s.name}`}
               >
@@ -161,7 +231,7 @@ export function HeroCarousel() {
                   </div>
                 </div>
               </button>
-            </motion.div>
+            </div>
           );
         })}
       </motion.div>

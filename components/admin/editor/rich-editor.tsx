@@ -57,6 +57,27 @@ import { MediaPicker } from "@/components/admin/media-picker";
 import { Callout, changeIndent, Indent, MediaText } from "./extensions";
 import { Dialog, Dropdown, MenuItem, MenuLabel, MenuSep, ToolButton } from "./menu";
 
+const AdjustableImage = Image.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      imageWidth: {
+        default: 100,
+        parseHTML: (element) => {
+          const match = /^(\d{1,3})%$/.exec(element.style.width);
+          return match ? Math.max(20, Math.min(100, Number(match[1]))) : 100;
+        },
+        renderHTML: (attributes) => ({ style: `width: ${Math.max(20, Math.min(100, Number(attributes.imageWidth) || 100))}%` }),
+      },
+      imageAlign: {
+        default: "center",
+        parseHTML: (element) => ["left", "right"].includes(element.getAttribute("data-align") ?? "") ? element.getAttribute("data-align") : "center",
+        renderHTML: (attributes) => ({ "data-align": ["left", "right"].includes(attributes.imageAlign) ? attributes.imageAlign : "center" }),
+      },
+    };
+  },
+});
+
 const mod = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl";
 
 const TEXT_COLORS = [
@@ -219,7 +240,7 @@ export function RichEditor({
         heading: { levels: [2, 3, 4] },
         link: { openOnClick: false, autolink: true, defaultProtocol: "https", HTMLAttributes: { target: null, rel: null } },
       }),
-      Image.configure({ allowBase64: false }),
+      AdjustableImage.configure({ allowBase64: false }),
       Table.configure({ resizable: true }),
       TableRow,
       TableHeader,
@@ -537,6 +558,26 @@ export function RichEditor({
             </Dropdown>
           </div>
 
+          {editor.isActive("image") && (
+            <div className="flex flex-wrap items-center gap-3 border-t border-[#eceef1] px-2 py-2 text-sm text-[#50565f]" role="group" aria-label="Image adjustments">
+              <label className="flex items-center gap-2">
+                Image width
+                <input
+                  type="range" min="20" max="100" step="5"
+                  aria-label="Image width percentage"
+                  value={editor.getAttributes("image").imageWidth ?? 100}
+                  onChange={(event) => editor.commands.updateAttributes("image", { imageWidth: Number(event.target.value), width: null, height: null })}
+                />
+                <span className="w-10 tabular-nums">{editor.getAttributes("image").imageWidth ?? 100}%</span>
+              </label>
+              <label className="flex items-center gap-2">
+                Align
+                <select className="admin-input h-8 py-0" aria-label="Image alignment" value={editor.getAttributes("image").imageAlign ?? "center"} onChange={(event) => editor.commands.updateAttributes("image", { imageAlign: event.target.value })}>
+                  <option value="left">Left</option><option value="center">Center</option><option value="right">Right</option>
+                </select>
+              </label>
+            </div>
+          )}
           {editor.isActive("table") && <TableTools editor={editor} />}
           {finding && <FindReplace editor={editor} onClose={() => setFinding(false)} />}
         </div>

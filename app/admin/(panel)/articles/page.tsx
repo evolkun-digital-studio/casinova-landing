@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArticleTable } from "@/components/admin/article-table";
 import { PageHeader } from "@/components/admin/ui";
 import { CATEGORIES, STATUSES } from "@/lib/blog";
@@ -7,7 +8,15 @@ import { listAllPosts } from "@/lib/server/blog-store";
 
 type Search = { q?: string; status?: string; category?: string; type?: string; mine?: string };
 
-export default async function ArticlesPage({ searchParams }: { searchParams: Promise<Search> }) {
+export default function ArticlesPage({ searchParams }: { searchParams: Promise<Search> }) {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-6xl px-5 py-10 sm:px-8" aria-busy="true">Loading articles…</main>}>
+      <ArticlesContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function ArticlesContent({ searchParams }: { searchParams: Promise<Search> }) {
   const me = await requireUser();
   const canPublish = can(me, "articles.publish");
   const { q = "", status = "all", category = "all", type = "all", mine = "" } = await searchParams;

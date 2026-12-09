@@ -2,7 +2,7 @@
 
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { htmlToText, readingMinutesText, STATUSES, type Post, type PostStatus } from "@/lib/blog";
+import { countWords, htmlToText, postText, readingMinutesText, STATUSES, type Post, type PostStatus } from "@/lib/blog";
 import { logActivity, notify } from "@/lib/server/activity";
 import { assertUser, can, canEditPost, NotAllowedError } from "@/lib/server/admin-auth";
 import {
@@ -120,7 +120,9 @@ export async function saveArticle(input: ArticleInput, intent: Intent = "save", 
 
   const content = sanitizeArticleHtml(typeof input.content === "string" ? input.content : "");
   const text = htmlToText(content);
-  if (goingLive && text.length < 20) return { error: "Write some content before publishing." };
+  const words = countWords(text);
+  if ((status === "published" || status === "scheduled") && (words < 800 || words > 1000))
+    return { error: `Published articles must contain 800–1,000 words (currently ${words}). Save as a draft to continue editing.` };
 
   const s = input.seo ?? {};
   const canonical = str(s.canonical, 1000);
@@ -244,7 +246,7 @@ export async function setArticleStatus(id: string, status: "draft" | "published"
   const user = await assertUser("articles.publish");
   const p = await getPostById(id);
   if (!p) return;
-  if (status === "published" && !p.cover) return;
+  if (status === "published" && (!p.cover || countWords(postText(p)) < 800 || countWords(postText(p)) > 1000)) return;
   const next: Post = { ...p, status, updatedAt: new Date().toISOString() };
   delete next.publishAt;
   await writePost(next, `Before ${user.name}: ${p.status ?? "published"} → ${status}`);
@@ -271,6 +273,9 @@ export async function restoreRevision(revisionId: string): Promise<{ error?: str
     updatedAt: new Date().toISOString(),
     createdAt: current?.createdAt ?? rev.post.createdAt,
   };
+  if ((restored.status === "published" || restored.status === "scheduled" || !restored.status) &&
+      (!restored.cover || countWords(postText(restored)) < 800 || countWords(postText(restored)) > 1000))
+    restored.status = "draft";
   if (await slugTaken(restored.slug, rev.postId)) return { error: `The link “${restored.slug}” is now used by another article.` };
   await writePost(restored, `Before ${user.name} restored the version from ${new Date(rev.savedAt).toUTCString()}`);
   await logActivity(user, { action: "article.restore", targetType: "article", targetId: rev.postId, targetTitle: restored.title, detail: rev.savedAt });

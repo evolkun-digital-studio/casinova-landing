@@ -5,7 +5,15 @@ import { can, requireUser } from "@/lib/server/admin-auth";
 import { listAllPosts } from "@/lib/server/blog-store";
 
 // Every signed-in admin screen. Each page and server action also checks permissions itself.
-export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+export default function PanelLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<div className="p-10 text-sm text-muted" aria-busy="true">Loading…</div>}>
+      <AuthenticatedPanel>{children}</AuthenticatedPanel>
+    </Suspense>
+  );
+}
+
+async function AuthenticatedPanel({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
   const [unread, posts] = await Promise.all([unreadCount(user.id), can(user, "articles.publish") ? listAllPosts() : Promise.resolve([])]);
   const reviewCount = posts.filter((p) => p.status === "review").length;

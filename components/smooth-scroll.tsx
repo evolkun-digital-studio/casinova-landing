@@ -17,9 +17,13 @@ export function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
-      lerp: 0.085, // lower = silkier glide
+      lerp: 0.065, // ease desktop wheel and trackpad movement more gradually
       wheelMultiplier: 0.9,
-      touchMultiplier: 1.4,
+      // Keep touch movement close to the finger, then ease the release.
+      syncTouch: true,
+      syncTouchLerp: 0.1,
+      touchMultiplier: 1,
+      allowNestedScroll: true,
       smoothWheel: true,
       anchors: { offset: NAV_OFFSET },
       autoRaf: true,

@@ -2,7 +2,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { GridFSBucket } from "mongodb";
 import { getDb } from "@/lib/server/mongo";
-import { deleteR2, getR2, putR2 } from "@/lib/server/r2";
+import { deleteR2, getR2, headBytesR2, headR2, presignPutR2, putR2 } from "@/lib/server/r2";
 
 // New uploads live in R2; older uploads remain in MongoDB GridFS. Metadata lives in media_assets.
 // Served at /uploads/<filename> by app/uploads/[file]/route.ts.
@@ -66,9 +66,15 @@ function imageSize(b: Buffer, mime: string): { width: number; height: number } |
 
 export async function saveUpload(file: File): Promise<MediaAsset | { error: string }> {
   if (file.size > MAX_UPLOAD) return { error: `${file.name}: max 8 MB.` };
-  const type = IMAGE_TYPES[file.type];
-  const buf = Buffer.from(await file.arrayBuffer());
-  if (!type || !type.magic(buf)) return { error: `${file.name}: only JPEG, PNG, WebP or GIF images.` };
+  return storeImage(Buffer.from(await file.arrayBuffer()), file.type, file.name);
+}
+
+/** Validates image bytes, stores them in R2 and records them in the media library. */
+export async function storeImage(buf: Buffer, mime: string, name: string, alt = ""): Promise<MediaAsset | { error: string }> {
+  const file = { name, type: mime, size: buf.length };
+  if (buf.length > MAX_UPLOAD) return { error: `${name}: max 8 MB.` };
+  const type = IMAGE_TYPES[mime];
+  if (!type || !type.magic(buf)) return { error: `${name}: only JPEG, PNG, WebP or GIF images.` };
   const id = `${Date.now().toString(36)}-${randomBytes(4).toString("hex")}`;
   const filename = `${id}.${type.ext}`;
   await putR2(filename, buf, file.type);
@@ -81,7 +87,7 @@ export async function saveUpload(file: File): Promise<MediaAsset | { error: stri
     mime: file.type,
     size: file.size,
     ...imageSize(buf, file.type),
-    alt: "",
+    alt,
     createdAt: new Date().toISOString(),
   };
   try {
@@ -90,6 +96,49 @@ export async function saveUpload(file: File): Promise<MediaAsset | { error: stri
     await deleteR2(filename).catch((cleanupError) => console.error("Could not clean up R2 upload", cleanupError));
     throw error;
   }
+  return asset;
+}
+
+// ---------- direct browser -> R2 uploads ----------
+
+const FILE_RE = /^[a-z0-9]+-[a-f0-9]{8}\.(jpg|png|webp|gif)$/;
+
+/** Step 1: validate the file's declared type/size and return a presigned PUT URL. */
+export async function createDirectUpload(name: string, mime: string, size: number): Promise<{ filename: string; url: string } | { error: string }> {
+  const type = IMAGE_TYPES[mime];
+  if (!type) return { error: `${name}: only JPEG, PNG, WebP or GIF images.` };
+  if (!Number.isInteger(size) || size <= 0) return { error: `${name}: empty file.` };
+  if (size > MAX_UPLOAD) return { error: `${name}: max 8 MB.` };
+  const filename = `${Date.now().toString(36)}-${randomBytes(4).toString("hex")}.${type.ext}`;
+  return { filename, url: await presignPutR2(filename, mime, size) };
+}
+
+/** Step 2: after the browser uploaded, verify the stored bytes really are that image, then record it. */
+export async function finishDirectUpload(filename: string, name: string): Promise<MediaAsset | { error: string }> {
+  if (!FILE_RE.test(filename)) return { error: `${name}: invalid upload.` };
+  const head = await headR2(filename);
+  if (!head) return { error: `${name}: the file didn't reach storage. Try again.` };
+  const type = IMAGE_TYPES[head.mime];
+  const bytes = await headBytesR2(filename);
+  if (!type || filename.split(".").pop() !== type.ext || head.size > MAX_UPLOAD || !type.magic(bytes)) {
+    await deleteR2(filename).catch(() => {});
+    return { error: `${name}: only JPEG, PNG, WebP or GIF images up to 8 MB.` };
+  }
+  const collection = await assets();
+  if (await collection.findOne({ filename })) return { error: `${name}: already uploaded.` };
+  const asset: MediaAsset = {
+    id: filename.slice(0, filename.lastIndexOf(".")),
+    filename,
+    storage: "r2",
+    url: `/uploads/${filename}`,
+    originalName: name.slice(0, 200),
+    mime: head.mime,
+    size: head.size,
+    ...imageSize(bytes, head.mime),
+    alt: "",
+    createdAt: new Date().toISOString(),
+  };
+  await collection.insertOne({ ...asset });
   return asset;
 }
 

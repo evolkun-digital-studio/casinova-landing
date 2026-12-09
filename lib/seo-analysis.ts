@@ -63,7 +63,7 @@ export function analyze(d: Input): Analysis {
           ? { level: "warn", text: `Meta description is short (${metaDesc.length} characters).` }
           : { level: "good", text: `Meta description length is good (${metaDesc.length} characters).` },
   );
-  seo.push(words >= 600 ? { level: "good", text: `${words} words.` } : words >= 300 ? { level: "warn", text: `${words} words — 600+ tends to rank better.` } : { level: "bad", text: `Only ${words} words — aim for at least 300.` });
+  seo.push(words >= 800 && words <= 1000 ? { level: "good", text: `${words} words — within the publishing range.` } : { level: "warn", text: `${words} words — publishing requires 800–1,000 words; drafts can be shorter or longer.` });
   seo.push(d.cover && d.coverMeta?.alt ? { level: "good", text: "Cover image has alt text." } : { level: "bad", text: "Add a cover image with alt text." });
   if (images.length) {
     const missing = images.filter((a) => !a.trim()).length;

@@ -38,6 +38,8 @@ import {
 import { deleteArticle, saveArticle, type ArticleInput, type Intent } from "@/app/admin/article-actions";
 import { CATEGORIES, countWords, DEFAULT_AUTHOR, htmlToText, postHtml, postId, type Post, type PostReview, type PostStatus } from "@/lib/blog";
 import { analyze, type Check as SeoCheck } from "@/lib/seo-analysis";
+import type { AiArticle, AiBrief, AiFaq } from "@/lib/ai-types";
+import { AiAssistant } from "./ai/ai-assistant";
 import { Dialog, Dropdown, MenuItem, MenuSep } from "./editor/menu";
 import { RichEditor } from "./editor/rich-editor";
 import { MediaPicker } from "./media-picker";
@@ -480,6 +482,45 @@ export function ArticleEditor({
     if (msg.field === "cover") setMsg({});
   };
 
+  // ---------- AI assistant (never publishes; Save as draft only for drafts) ----------
+  const [aiSave, setAiSave] = useState(false);
+  const applyAiArticle = (a: AiArticle, brief: AiBrief, saveDraft: boolean) => {
+    const secondary = brief.secondaryKeywords.split(",").map((k) => k.trim()).filter(Boolean).slice(0, 15);
+    setD((s) => ({
+      ...s,
+      title: a.title,
+      slug: id && s.slug ? s.slug : a.slug,
+      excerpt: a.excerpt,
+      tags: a.tags.slice(0, 20),
+      seo: { ...s.seo, title: a.metaTitle, description: a.metaDescription, focusKeyword: brief.primaryKeyword, secondaryKeywords: secondary.length ? secondary : s.seo?.secondaryKeywords },
+      enrichment: { ...s.enrichment, faq: a.faqs },
+      coverMeta: { ...s.coverMeta, alt: s.coverMeta?.alt || a.imageAlt },
+    }));
+    editor?.commands.setContent(a.html, { emitUpdate: true });
+    htmlRef.current = editor ? editor.getHTML() : a.html;
+    setHtml(htmlRef.current);
+    setDirty(true);
+    if (saveDraft) setAiSave(true);
+    else setMsg({ ok: "AI draft inserted. Review it, verify any facts and add a cover image before publishing." });
+  };
+  useEffect(() => {
+    if (!aiSave) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setAiSave(false);
+    save("save");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aiSave]);
+  const applyAiFaqs = (f: AiFaq[]) => {
+    setEn({ faq: [...faq.filter((x) => x.q.trim()), ...f].slice(0, 30) });
+    setPanel(true);
+    setTab("enrich");
+  };
+  const applyAiMeta = (title: string, description: string) => {
+    setSeo({ title, description });
+    setPanel(true);
+    setTab("seo");
+  };
+
   const schedulePresets: [string, () => string][] = [
     ["Tomorrow, 9:00", () => at9(new Date(Date.now() + 86400000))],
     [
@@ -512,6 +553,17 @@ export function ArticleEditor({
           <span className="mr-1 hidden md:inline-flex">
             <StatusBadge status={status} />
           </span>
+          {!readOnly && (
+            <AiAssistant
+              editor={editor}
+              postId={id}
+              canSaveDraft={status === "draft"}
+              getContext={() => ({ title: d.title, focusKeyword: d.seo?.focusKeyword ?? "", html: htmlRef.current })}
+              onApplyArticle={applyAiArticle}
+              onApplyFaqs={applyAiFaqs}
+              onApplyMeta={applyAiMeta}
+            />
+          )}
           <button type="button" title="Undo" aria-label="Undo" disabled={readOnly || !editor?.can().undo()} onClick={() => editor?.chain().focus().undo().run()} className={`${iconBtn} max-sm:hidden`}>
             <Undo2 className="h-5 w-5" />
           </button>
@@ -734,7 +786,7 @@ export function ArticleEditor({
 
           {/* ---- status bar ---- */}
           <footer className="flex h-11 shrink-0 items-center gap-2 border-t border-[#eceef1] bg-[#f7f8f9] px-5 text-sm text-[#50565f]">
-            <span>{words} words</span>
+            <span aria-live="polite">{words} words{words < 800 || words > 1000 ? " · 800–1,000 required to publish" : " · ready for publishing"}</span>
             <span>·</span>
             <span>{minutes} min read</span>
             <span>·</span>

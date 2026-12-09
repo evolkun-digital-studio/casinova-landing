@@ -2,7 +2,8 @@
 
 import { useMemo, useRef, useState, useTransition } from "react";
 import { Copy, Trash2, Upload } from "lucide-react";
-import { removeMedia, saveMediaMeta, uploadMedia } from "@/app/admin/media-actions";
+import { removeMedia, saveMediaMeta } from "@/app/admin/media-actions";
+import { uploadEach } from "./media-picker";
 import type { MediaAsset } from "@/lib/server/media-store";
 
 const kb = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`);
@@ -23,9 +24,7 @@ export function MediaLibrary({ initial, usage, canDelete }: { initial: MediaAsse
 
   const upload = (files: FileList | File[]) =>
     start(async () => {
-      const fd = new FormData();
-      for (const f of Array.from(files)) fd.append("file", f);
-      const r = await uploadMedia(fd);
+      const r = await uploadEach(files);
       setItems((cur) => [...r.assets, ...cur]);
       setMsg(r.errors.length ? r.errors.join(" ") : `Uploaded ${r.assets.length} file(s).`);
       if (r.assets.length === 1) setSel(r.assets[0]);
@@ -34,7 +33,11 @@ export function MediaLibrary({ initial, usage, canDelete }: { initial: MediaAsse
   const saveSel = () =>
     sel &&
     start(async () => {
-      await saveMediaMeta(sel.id, sel);
+      try {
+        await saveMediaMeta(sel.id, sel);
+      } catch {
+        return setMsg("Couldn't save. Reload the page and try again.");
+      }
       setItems((cur) => cur.map((a) => (a.id === sel.id ? sel : a)));
       setMsg("Saved.");
     });
@@ -43,7 +46,11 @@ export function MediaLibrary({ initial, usage, canDelete }: { initial: MediaAsse
     const used = usage[a.url];
     if (!window.confirm(used?.length ? `This image is used in: ${used.join(", ")}. Delete anyway? Those pages will show a broken image.` : `Delete ${a.originalName}?`)) return;
     start(async () => {
-      await removeMedia(a.id, a.originalName);
+      try {
+        await removeMedia(a.id, a.originalName);
+      } catch {
+        return setMsg("Couldn't delete this image. You may not have permission, or your session expired.");
+      }
       setItems((cur) => cur.filter((x) => x.id !== a.id));
       setSel(null);
       setMsg("Deleted.");

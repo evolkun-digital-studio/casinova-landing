@@ -1,5 +1,6 @@
 ﻿import "server-only";
-import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 let client: S3Client | undefined;
 function config() {
@@ -27,4 +28,33 @@ export async function getR2(filename: string): Promise<{ data: Buffer; mime: str
 export async function deleteR2(filename: string) {
   const { client, bucket } = config();
   await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: filename }));
+}
+
+/** Short-lived URL the browser can PUT one file to directly (bypasses the app server's body limits). */
+export async function presignPutR2(filename: string, mime: string, size: number) {
+  const { client, bucket } = config();
+  return getSignedUrl(
+    client,
+    new PutObjectCommand({ Bucket: bucket, Key: filename, ContentType: mime, ContentLength: size, CacheControl: "public, max-age=31536000, immutable" }),
+    { expiresIn: 300, signableHeaders: new Set(["content-type", "content-length"]) },
+  );
+}
+
+/** Size + type of a stored object, or null if it doesn't exist. */
+export async function headR2(filename: string): Promise<{ size: number; mime: string } | null> {
+  const { client, bucket } = config();
+  try {
+    const h = await client.send(new HeadObjectCommand({ Bucket: bucket, Key: filename }));
+    return { size: h.ContentLength ?? 0, mime: h.ContentType ?? "" };
+  } catch (e) {
+    if ((e as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode === 404) return null;
+    throw e;
+  }
+}
+
+/** First bytes of an object (for type sniffing and image dimensions). */
+export async function headBytesR2(filename: string, bytes = 256 * 1024): Promise<Buffer> {
+  const { client, bucket } = config();
+  const o = await client.send(new GetObjectCommand({ Bucket: bucket, Key: filename, Range: `bytes=0-${bytes - 1}` }));
+  return Buffer.from((await o.Body?.transformToByteArray()) ?? []);
 }

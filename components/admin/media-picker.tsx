@@ -2,8 +2,56 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Upload, X } from "lucide-react";
-import { searchMedia, uploadMedia } from "@/app/admin/media-actions";
+import { completeDirectUpload, searchMedia, startDirectUpload, uploadMedia } from "@/app/admin/media-actions";
 import type { MediaAsset } from "@/lib/server/media-store";
+
+const MAX = 8 * 1024 * 1024;
+const FALLBACK_MAX = 4 * 1024 * 1024; // stays under typical host request limits
+
+/** Uploads files one request at a time so each stays under the Server Action body limit; never throws. */
+export async function uploadEach(files: FileList | File[]): Promise<{ assets: MediaAsset[]; errors: string[] }> {
+  const assets: MediaAsset[] = [];
+  const errors: string[] = [];
+  for (const f of Array.from(files).slice(0, 20)) {
+    if (f.size > MAX) {
+      errors.push(`${f.name}: max 8 MB.`);
+      continue;
+    }
+    try {
+      // 1) browser -> R2 directly via a presigned URL (no app-server size limit)
+      const start = await startDirectUpload({ name: f.name, type: f.type, size: f.size });
+      if (start.error) {
+        errors.push(start.error);
+        continue;
+      }
+      let put: Response | null = null;
+      try {
+        put = await fetch(start.url!, { method: "PUT", body: f, headers: { "Content-Type": f.type } });
+      } catch {
+        put = null; // network/CORS failure
+      }
+      if (put?.ok) {
+        const done = await completeDirectUpload(start.filename!, f.name);
+        if (done.asset) assets.push(done.asset);
+        else errors.push(done.error ?? `${f.name}: upload failed.`);
+        continue;
+      }
+      // 2) fallback: through the app server (works for smaller files even if bucket CORS isn't set up)
+      if (f.size > FALLBACK_MAX) {
+        errors.push(`${f.name}: direct upload to storage failed${put ? ` (${put.status})` : ""}. Check the R2 bucket CORS settings.`);
+        continue;
+      }
+      const fd = new FormData();
+      fd.append("file", f);
+      const r = await uploadMedia(fd);
+      assets.push(...r.assets);
+      errors.push(...r.errors);
+    } catch {
+      errors.push(`${f.name}: upload failed. Check your connection, or reload if your session expired.`);
+    }
+  }
+  return { assets, errors };
+}
 
 /** Modal for choosing (or uploading) an image from the media library. */
 export function MediaPicker({ onSelect, onClose }: { onSelect: (a: MediaAsset) => void; onClose: () => void }) {
@@ -14,7 +62,16 @@ export function MediaPicker({ onSelect, onClose }: { onSelect: (a: MediaAsset) =
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const t = setTimeout(() => searchMedia(q).then(setItems), q ? 250 : 0);
+    const t = setTimeout(
+      () =>
+        searchMedia(q)
+          .then(setItems)
+          .catch(() => {
+            setItems((cur) => cur ?? []);
+            setErr("Couldn't load the media library. Your session may have expired; reload and sign in again.");
+          }),
+      q ? 250 : 0,
+    );
     return () => clearTimeout(t);
   }, [q]);
 
@@ -26,9 +83,7 @@ export function MediaPicker({ onSelect, onClose }: { onSelect: (a: MediaAsset) =
 
   const upload = (files: FileList) =>
     start(async () => {
-      const fd = new FormData();
-      for (const f of Array.from(files)) fd.append("file", f);
-      const r = await uploadMedia(fd);
+      const r = await uploadEach(files);
       setErr(r.errors.join(" "));
       if (r.assets.length === 1) onSelect(r.assets[0]);
       else setItems((cur) => [...r.assets, ...(cur ?? [])]);

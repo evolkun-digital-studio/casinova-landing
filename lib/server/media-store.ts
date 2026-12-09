@@ -66,9 +66,15 @@ function imageSize(b: Buffer, mime: string): { width: number; height: number } |
 
 export async function saveUpload(file: File): Promise<MediaAsset | { error: string }> {
   if (file.size > MAX_UPLOAD) return { error: `${file.name}: max 8 MB.` };
-  const type = IMAGE_TYPES[file.type];
-  const buf = Buffer.from(await file.arrayBuffer());
-  if (!type || !type.magic(buf)) return { error: `${file.name}: only JPEG, PNG, WebP or GIF images.` };
+  return storeImage(Buffer.from(await file.arrayBuffer()), file.type, file.name);
+}
+
+/** Validates image bytes, stores them in R2 and records them in the media library. */
+export async function storeImage(buf: Buffer, mime: string, name: string, alt = ""): Promise<MediaAsset | { error: string }> {
+  const file = { name, type: mime, size: buf.length };
+  if (buf.length > MAX_UPLOAD) return { error: `${name}: max 8 MB.` };
+  const type = IMAGE_TYPES[mime];
+  if (!type || !type.magic(buf)) return { error: `${name}: only JPEG, PNG, WebP or GIF images.` };
   const id = `${Date.now().toString(36)}-${randomBytes(4).toString("hex")}`;
   const filename = `${id}.${type.ext}`;
   await putR2(filename, buf, file.type);
@@ -81,7 +87,7 @@ export async function saveUpload(file: File): Promise<MediaAsset | { error: stri
     mime: file.type,
     size: file.size,
     ...imageSize(buf, file.type),
-    alt: "",
+    alt,
     createdAt: new Date().toISOString(),
   };
   try {

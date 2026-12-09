@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArticleTable } from "@/components/admin/article-table";
+import { ImportArticle } from "@/components/admin/import-article";
 import { PageHeader } from "@/components/admin/ui";
 import { CATEGORIES, STATUSES } from "@/lib/blog";
 import { can, requireUser } from "@/lib/server/admin-auth";
@@ -34,6 +35,7 @@ async function ArticlesContent({ searchParams }: { searchParams: Promise<Search>
   return (
     <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
       <PageHeader title={mine ? "My articles" : status === "review" ? "Review queue" : "All articles"} sub={`${posts.length} of ${all.length} articles`}>
+        {can(me, "articles.create") && <ImportArticle />}
         <Link href="/admin/articles/new" className="admin-btn">
           + New article
         </Link>

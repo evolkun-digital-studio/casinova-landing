@@ -40,6 +40,8 @@ import { CATEGORIES, countWords, DEFAULT_AUTHOR, htmlToText, postHtml, postId, t
 import { analyze, type Check as SeoCheck } from "@/lib/seo-analysis";
 import type { AiArticle, AiBrief, AiFaq } from "@/lib/ai-types";
 import { AiAssistant } from "./ai/ai-assistant";
+import { ImportArticle } from "./import-article";
+import type { ImportResult } from "@/app/admin/import-actions";
 import { Dialog, Dropdown, MenuItem, MenuSep } from "./editor/menu";
 import { RichEditor } from "./editor/rich-editor";
 import { MediaPicker } from "./media-picker";
@@ -305,6 +307,18 @@ export function ArticleEditor({
     return () => clearInterval(t);
   }, []);
 
+  // ---- note from "Import Word/PDF" ----
+  useEffect(() => {
+    try {
+      const note = sessionStorage.getItem("casinova-import-note");
+      if (!note) return;
+      sessionStorage.removeItem("casinova-import-note");
+      // sessionStorage only exists after hydration
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMsg({ ok: `${note}. Review it, add a cover image, then publish.` });
+    } catch {}
+  }, []);
+
   // ---- local draft recovery ----
   useEffect(() => {
     if (readOnly) return;
@@ -510,6 +524,16 @@ export function ArticleEditor({
     save("save");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aiSave]);
+  const applyImport = (r: ImportResult) => {
+    if (!r.html) return;
+    if (htmlToText(htmlRef.current) && !window.confirm(`Replace the current title, summary and content with “${r.title}”?`)) return;
+    setD((s) => ({ ...s, title: r.title || s.title, excerpt: r.excerpt || s.excerpt }));
+    editor?.commands.setContent(r.html, { emitUpdate: true });
+    htmlRef.current = editor ? editor.getHTML() : r.html;
+    setHtml(htmlRef.current);
+    setDirty(true);
+    setMsg({ ok: [`Imported ${r.words} words${r.images ? ` and ${r.images} image(s)` : ""}. Not saved yet`, ...(r.warnings ?? [])].join(". ") });
+  };
   const applyAiFaqs = (f: AiFaq[]) => {
     setEn({ faq: [...faq.filter((x) => x.q.trim()), ...f].slice(0, 30) });
     setPanel(true);
@@ -553,6 +577,12 @@ export function ArticleEditor({
           <span className="mr-1 hidden md:inline-flex">
             <StatusBadge status={status} />
           </span>
+          {!readOnly && (
+            <ImportArticle
+              onConverted={applyImport}
+              className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#d5d8dd] bg-white px-3 text-sm font-medium text-[#15181d] hover:bg-[#f7f8f9] disabled:opacity-45 max-md:[&>svg+*]:hidden"
+            />
+          )}
           {!readOnly && (
             <AiAssistant
               editor={editor}
